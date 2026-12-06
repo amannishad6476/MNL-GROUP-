@@ -78,8 +78,8 @@ export default function ServiceDetailPage() {
     );
   }
 
-  const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+919876543210';
-  const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '919876543210';
+  const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+917668415684';
+  const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '918303719864';
   const encodedWaMsg = encodeURIComponent(
     `Hello MNL GROUP! I am interested in discussing your ${service.title} service (${service.categoryName}). Could you provide more details and consultation scheduling?`
   );

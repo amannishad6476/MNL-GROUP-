@@ -97,8 +97,8 @@ export default function ContactSection() {
     setAttachment(null);
   };
 
-  const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+919876543210';
-  const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '919876543210';
+  const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+917668415684';
+  const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '918303719864';
 
   const generateWhatsAppMessage = () => {
     const srvText = formData.selectedServices.length > 0 ? formData.selectedServices.join(', ') : 'General Consultation';
@@ -217,6 +217,21 @@ Please schedule an estimate / discussion.`;
                 </div>
 
                 <div className="flex items-center gap-3.5">
+                  <MessageCircle className="w-5 h-5 text-emerald-400 shrink-0" />
+                  <div>
+                    <span className="text-xs uppercase tracking-wider text-warm-400 block font-semibold">WhatsApp Direct</span>
+                    <a
+                      href={`https://wa.me/${cleanWhatsApp}?text=${generateWhatsAppMessage()}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-warm-100 hover:text-emerald-400 transition-colors"
+                    >
+                      {company.whatsapp}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3.5">
                   <Mail className="w-5 h-5 text-gold-400 shrink-0" />
                   <div>
                     <span className="text-xs uppercase tracking-wider text-warm-400 block font-semibold">Official Email</span>
@@ -308,7 +323,7 @@ Please schedule an estimate / discussion.`;
                         value={formData.phone}
                         onChange={handleChange}
                         required
-                        placeholder="e.g. +91 98765 43210"
+                        placeholder="e.g. +91 76684 15684"
                         className="w-full px-4 py-3 rounded-xl bg-charcoal-850 border border-charcoal-700 focus:border-gold-500 focus:outline-none text-warm-100 text-sm transition"
                       />
                     </div>

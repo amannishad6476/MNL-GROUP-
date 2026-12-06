@@ -11,8 +11,8 @@ export default function FaqSection() {
     setOpenIndex(prev => (prev === idx ? -1 : idx));
   };
 
-  const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '919876543210';
-  const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+919876543210';
+  const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '918303719864';
+  const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+917668415684';
 
   return (
     <section className="py-20 md:py-28 bg-charcoal-900 relative overflow-hidden" id="faqs">

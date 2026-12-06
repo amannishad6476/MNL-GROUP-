@@ -9,9 +9,9 @@ export const initialCompanyInfo = {
   mission: "To deliver world-class construction, design, and renovation solutions through relentless craftsmanship, transparent practices, locked BOQ pricing, and engineering innovation that exceeds client aspirations.",
   vision: "To be the most respected and trusted construction and luxury design partner, shaping future-ready homes and setting modern architectural standards.",
   commitment: "We stand firmly on quality integrity, adhering to rigorous safety standards, premium-grade materials, stage-wise milestone deliveries, and transparent client communication at every step.",
-  phone: "+91 98765 43210",
-  altPhone: "+91 98765 43211",
-  whatsapp: "+91 98765 43210",
+  phone: "+91 76684 15684",
+  altPhone: "+91 83037 19864",
+  whatsapp: "+91 83037 19864",
   whatsappMessage: "Hello MNL GROUP! I am interested in discussing a construction/design project with you.",
   email: "contact@mnlgroup.com",
   supportEmail: "support@mnlgroup.com",
@@ -1360,7 +1360,7 @@ export const initialFaqs = [
   {
     id: "faq-7",
     question: "How do I get an estimate or book a consultation?",
-    answer: "You can click 'Get Free Consultation', use our 'Build Your Home' selector, call us directly at +91 98765 43210, or click our WhatsApp button to chat directly with our project advisory team."
+    answer: "You can click 'Get Free Consultation', use our 'Build Your Home' selector, call us directly at +91 76684 15684, or message us on WhatsApp at +91 83037 19864 to chat directly with our project advisory team."
   }
 ];
 

@@ -5,6 +5,7 @@ import {
   Mail,
   MapPin,
   Clock,
+  MessageCircle,
   ArrowRight,
   Facebook,
   Instagram,
@@ -28,7 +29,8 @@ export default function Footer() {
     }
   };
 
-  const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+919876543210';
+  const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+917668415684';
+  const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '918303719864';
 
   return (
     <footer className="relative bg-charcoal-950 border-t border-gold-500/20 pt-16 pb-12 overflow-hidden">
@@ -153,6 +155,17 @@ export default function Footer() {
                 <Phone className="w-4 h-4 text-gold-400 shrink-0" />
                 <a href={`tel:${cleanPhone}`} className="hover:text-gold-400 transition-colors">
                   {company.phone}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                <a
+                  href={`https://wa.me/${cleanWhatsApp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-emerald-400 transition-colors"
+                >
+                  {company.whatsapp} (WhatsApp)
                 </a>
               </li>
               <li className="flex items-center gap-3">

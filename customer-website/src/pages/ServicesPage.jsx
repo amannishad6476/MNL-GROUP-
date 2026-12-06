@@ -47,7 +47,7 @@ export default function ServicesPage() {
     ? services
     : services.filter(s => s.categoryName.toLowerCase() === selectedCategory.toLowerCase() || s.categoryId === selectedCategory);
 
-  const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+919876543210';
+  const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+917668415684';
 
   return (
     <div className="pt-28 pb-24 bg-charcoal-950 min-h-screen">

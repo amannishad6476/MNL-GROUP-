@@ -45,7 +45,7 @@ export default function ServicesGrid({ limit = 12 }) {
   const [selectedService, setSelectedService] = useState(null);
 
   const displayedServices = limit ? services.slice(0, limit) : services;
-  const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+919876543210';
+  const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+917668415684';
 
   return (
     <section className="py-20 md:py-28 bg-charcoal-950 relative overflow-hidden" id="services">

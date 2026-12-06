@@ -78,7 +78,7 @@ export default function BuildYourHome() {
     setSelectedServices([]);
   };
 
-  const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '919876543210';
+  const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '918303719864';
 
   const generateWhatsAppMessage = () => {
     const servicesList = selectedServices.length > 0 ? selectedServices.join(', ') : 'Not selected yet';
@@ -334,7 +334,7 @@ Please provide an estimate and consultation slot.`;
                     required
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="e.g. +91 98765 43210"
+                    placeholder="e.g. +91 76684 15684"
                     className="w-full px-4 py-3 rounded-xl bg-charcoal-900 border border-charcoal-800 focus:border-gold-500 focus:outline-none text-warm-100 text-sm transition"
                   />
                 </div>

@@ -81,7 +81,7 @@ export default function GalleryPage() {
 
   const currentLightboxItem = lightboxIndex !== null ? filteredGallery[lightboxIndex] : null;
 
-  const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '919876543210';
+  const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '918303719864';
   const getWhatsAppEnquiry = (title, category) => {
     return encodeURIComponent(`Hello MNL GROUP! I saw the "${title}" (${category}) in your Design Gallery. I would like to discuss a similar concept for my project.`);
   };

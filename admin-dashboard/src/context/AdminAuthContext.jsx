@@ -9,7 +9,7 @@ export function AdminAuthProvider({ children }) {
 
   const [adminUser, setAdminUser] = useState(() => {
     return {
-      name: "Er. Mukund N. Lal",
+      name: "Aman Saxsena",
       email: "admin@mnlgroup.com",
       role: "Super Administrator",
       avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80",
