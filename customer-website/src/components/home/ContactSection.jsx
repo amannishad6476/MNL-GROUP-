@@ -12,7 +12,9 @@ import {
   Paperclip,
   X,
   FileText,
-  Check
+  Check,
+  Instagram,
+  Linkedin
 } from 'lucide-react';
 import SectionTitle from '../common/SectionTitle';
 import { useSite } from '../../context/SiteContext';
@@ -34,7 +36,7 @@ const popularServices = [
 ];
 
 export default function ContactSection() {
-  const { company, services } = useSite();
+  const { company, services, socialLinks } = useSite();
   const [searchParams] = useSearchParams();
 
   const [formData, setFormData] = useState({
@@ -266,6 +268,47 @@ Please schedule an estimate / discussion.`;
                     <span className="text-xs text-warm-300">{company.workingHours}</span>
                   </div>
                 </div>
+
+                {(() => {
+                  const ig = (socialLinks || []).find(s => s.id === 'instagram' && s.active);
+                  const li = (socialLinks || []).find(s => s.id === 'linkedin' && s.active);
+                  return (
+                    <>
+                      {ig && (
+                        <div className="flex items-center gap-3.5">
+                          <Instagram className="w-5 h-5 text-gold-400 shrink-0" />
+                          <div>
+                            <span className="text-xs uppercase tracking-wider text-warm-400 block font-semibold">Official Instagram</span>
+                            <a
+                              href={ig.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-warm-100 hover:text-gold-400 transition-colors"
+                            >
+                              {ig.handle || '@mnl.group'}
+                            </a>
+                          </div>
+                        </div>
+                      )}
+                      {li && (
+                        <div className="flex items-center gap-3.5">
+                          <Linkedin className="w-5 h-5 text-gold-400 shrink-0" />
+                          <div>
+                            <span className="text-xs uppercase tracking-wider text-warm-400 block font-semibold">LinkedIn Profile</span>
+                            <a
+                              href={li.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-warm-100 hover:text-gold-400 transition-colors"
+                            >
+                              {li.handle || 'Aman Nishad'} (MNL GROUP)
+                            </a>
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  );
+                })()}
               </div>
             </div>
 

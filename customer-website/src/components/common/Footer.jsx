@@ -66,20 +66,52 @@ export default function Footer() {
               <span className="text-xs uppercase tracking-wider text-warm-400 block mb-3 font-semibold">
                 Follow Us
               </span>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 flex-wrap">
                 {socialLinks.filter(s => s.active).map((social) => (
                   <a
                     key={social.id}
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-lg bg-charcoal-900 border border-charcoal-700 hover:border-gold-500/60 text-warm-300 hover:text-gold-400 flex items-center justify-center transition-all hover:-translate-y-1"
-                    title={social.name}
+                    aria-label={social.handle ? `${social.name} (${social.handle})` : social.name}
+                    className="w-9 h-9 rounded-lg bg-charcoal-900 border border-charcoal-700 hover:border-gold-500/70 hover:bg-gold-500/10 text-warm-300 hover:text-gold-400 flex items-center justify-center transition-all duration-200 hover:-translate-y-1"
+                    title={social.handle ? `${social.name} (${social.handle})` : social.name}
                   >
                     {getSocialIcon(social.icon)}
                   </a>
                 ))}
               </div>
+              {(() => {
+                const ig = socialLinks.find(s => s.id === 'instagram' && s.active);
+                const li = socialLinks.find(s => s.id === 'linkedin' && s.active);
+                if (!ig && !li) return null;
+                return (
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                    {ig && (
+                      <a
+                        href={ig.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs text-gold-400 hover:text-gold-300 font-medium transition-colors"
+                      >
+                        <Instagram className="w-3.5 h-3.5" />
+                        <span>{ig.handle || '@mnl.group'}</span>
+                      </a>
+                    )}
+                    {li && (
+                      <a
+                        href={li.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs text-gold-400 hover:text-gold-300 font-medium transition-colors"
+                      >
+                        <Linkedin className="w-3.5 h-3.5" />
+                        <span>LinkedIn</span>
+                      </a>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
           </div>
 

@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, MessageCircle, Mail, Menu, X, ArrowUpRight, Search } from 'lucide-react';
+import { Phone, MessageCircle, Mail, Menu, X, ArrowUpRight, Search, Instagram } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import SmartSearchBar from './SmartSearchBar';
 
 export default function Navbar() {
-  const { company } = useSite();
+  const { company, socialLinks } = useSite();
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -265,6 +265,23 @@ export default function Navbar() {
                   <Mail className="w-4 h-4 text-gold-400" />
                   <span>{officialEmail}</span>
                 </a>
+
+                {(() => {
+                  const ig = (socialLinks || []).find(s => s.id === 'instagram' && s.active);
+                  const igUrl = ig?.url || 'https://www.instagram.com/mnl.group/';
+                  const igHandle = ig?.handle || '@mnl.group';
+                  return (
+                    <a
+                      href={igUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-charcoal-800 hover:bg-gold-500/15 border border-gold-500/40 text-gold-300 hover:text-gold-200 font-semibold text-xs transition"
+                    >
+                      <Instagram className="w-4 h-4 text-gold-400" />
+                      <span>Instagram: {igHandle}</span>
+                    </a>
+                  );
+                })()}
               </div>
             </div>
 

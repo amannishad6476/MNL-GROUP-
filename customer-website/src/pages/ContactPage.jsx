@@ -5,14 +5,19 @@ import SeoHead from '../components/common/SeoHead';
 import Breadcrumbs from '../components/common/Breadcrumbs';
 import { useSite } from '../context/SiteContext';
 import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_BASE_URL } from '../utils/schema';
-import { MapPin, Mail, Phone, MessageCircle, ArrowRight } from 'lucide-react';
+import { MapPin, Mail, Phone, MessageCircle, ArrowRight, Instagram, Linkedin } from 'lucide-react';
 
 export default function ContactPage() {
-  const { company } = useSite();
+  const { company, socialLinks } = useSite();
 
   const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+917668415684';
   const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '918303719864';
   const officialEmail = company.email || 'amannishad6476@gmail.com';
+  const instagram = (socialLinks || []).find(s => s.id === 'instagram');
+  const igUrl = instagram?.url || 'https://www.instagram.com/mnl.group/';
+  const igHandle = instagram?.handle || '@mnl.group';
+  const linkedin = (socialLinks || []).find(s => s.id === 'linkedin');
+  const liUrl = linkedin?.url || 'https://www.linkedin.com/in/aman-nishad-b17a09343/';
 
   const breadcrumbItems = [
     { name: 'Home', url: '/' },
@@ -122,6 +127,24 @@ export default function ContactPage() {
                 >
                   <Mail className="w-3.5 h-3.5 text-gold-400" />
                   <span>{officialEmail}</span>
+                </a>
+                <a
+                  href={igUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-charcoal-800 hover:bg-gold-500/15 border border-gold-500/40 hover:border-gold-400 text-warm-100 hover:text-gold-300 text-xs font-semibold transition hover:-translate-y-0.5"
+                >
+                  <Instagram className="w-3.5 h-3.5 text-gold-400" />
+                  <span>Instagram: {igHandle}</span>
+                </a>
+                <a
+                  href={liUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-charcoal-800 hover:bg-gold-500/15 border border-gold-500/40 hover:border-gold-400 text-warm-100 hover:text-gold-300 text-xs font-semibold transition hover:-translate-y-0.5"
+                >
+                  <Linkedin className="w-3.5 h-3.5 text-gold-400" />
+                  <span>LinkedIn Profile</span>
                 </a>
               </div>
             </div>

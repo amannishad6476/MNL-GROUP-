@@ -26,8 +26,8 @@ export const initialCompanyInfo = {
 
 export const initialSocialLinks = [
   { id: "facebook", name: "Facebook", url: "https://facebook.com/mnlgroup", icon: "Facebook", active: true },
-  { id: "instagram", name: "Instagram", url: "https://instagram.com/mnlgroup", icon: "Instagram", active: true },
-  { id: "linkedin", name: "LinkedIn", url: "https://linkedin.com/company/mnlgroup", icon: "Linkedin", active: true },
+  { id: "instagram", name: "Instagram", handle: "@mnl.group", url: "https://www.instagram.com/mnl.group/", icon: "Instagram", active: true },
+  { id: "linkedin", name: "LinkedIn", handle: "Aman Nishad", url: "https://www.linkedin.com/in/aman-nishad-b17a09343/", icon: "Linkedin", active: true },
   { id: "youtube", name: "YouTube", url: "https://youtube.com/@mnlgroup", icon: "Youtube", active: true },
   { id: "twitter", name: "X (Twitter)", url: "https://twitter.com/mnlgroup", icon: "Twitter", active: true },
 ];

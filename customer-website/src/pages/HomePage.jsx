@@ -13,6 +13,7 @@ import WorkingProcess from '../components/home/WorkingProcess';
 import BuildYourHome from '../components/home/BuildYourHome';
 import CustomerReviews from '../components/home/CustomerReviews';
 import FaqSection from '../components/home/FaqSection';
+import InstagramSection from '../components/home/InstagramSection';
 import ContactSection from '../components/home/ContactSection';
 import SeoHead from '../components/common/SeoHead';
 import { useSite } from '../context/SiteContext';
@@ -82,6 +83,9 @@ export default function HomePage() {
 
       {/* 13. Frequently Asked Questions */}
       <FaqSection />
+
+      {/* Official Instagram Strip */}
+      <InstagramSection />
 
       {/* 14. Contact & Consultation Section */}
       <ContactSection />
