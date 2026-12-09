@@ -94,6 +94,8 @@ export default function Footer() {
                 { label: 'Home Page', path: '/' },
                 { label: 'About MNL GROUP', path: '/about' },
                 { label: 'Our Services', path: '/services' },
+                { label: 'Lucknow Services', path: '/lucknow' },
+                { label: 'UP Service Areas', path: '/locations' },
                 { label: 'Design Gallery', path: '/gallery' },
                 { label: 'Our Projects', path: '/projects' },
                 { label: 'Get in Touch', path: '/contact' },
@@ -140,11 +142,11 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Contact & Office Info */}
+          {/* Column 4: Contact & Service Region Info */}
           <div>
             <h3 className="text-base font-serif font-semibold text-warm-50 uppercase tracking-wider mb-5 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-gold-400" />
-              Headquarters
+              Contact & Service Hub
             </h3>
             <ul className="space-y-3.5 text-sm text-warm-300">
               <li className="flex items-start gap-3">
@@ -182,7 +184,7 @@ export default function Footer() {
 
             <div className="mt-5 p-3 rounded-lg bg-charcoal-900 border border-gold-500/20 text-[11px] text-warm-400 flex items-center justify-between">
               <span>{company.licenseNumber}</span>
-              <span className="px-2 py-0.5 rounded bg-gold-500/10 text-gold-400 font-semibold uppercase">Verified</span>
+              <span className="px-2 py-0.5 rounded bg-gold-500/10 text-gold-400 font-semibold uppercase">Lucknow & UP</span>
             </div>
           </div>
         </div>

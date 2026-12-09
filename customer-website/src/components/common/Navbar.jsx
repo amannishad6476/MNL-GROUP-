@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, MessageCircle, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Phone, MessageCircle, Mail, Menu, X, ArrowUpRight } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 
 export default function Navbar() {
@@ -28,11 +28,13 @@ export default function Navbar() {
     { name: 'Services', path: '/services' },
     { name: 'Gallery', path: '/gallery' },
     { name: 'Projects', path: '/projects' },
+    { name: 'Lucknow', path: '/lucknow' },
     { name: 'Contact', path: '/contact' },
   ];
 
   const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+917668415684';
   const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '918303719864';
+  const officialEmail = company.email || 'amannishad6476@gmail.com';
   const encodedWaMsg = encodeURIComponent(company.whatsappMessage || "Hello MNL GROUP! I'd like to enquire about construction services.");
 
   return (
@@ -176,6 +178,14 @@ export default function Navbar() {
                 >
                   <MessageCircle className="w-4 h-4 fill-current" />
                   WhatsApp Direct Chat
+                </a>
+
+                <a
+                  href={`mailto:${officialEmail}`}
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-charcoal-800 border border-gold-500/40 text-warm-100 font-semibold text-xs"
+                >
+                  <Mail className="w-4 h-4 text-gold-400" />
+                  <span>{officialEmail}</span>
                 </a>
               </div>
             </div>

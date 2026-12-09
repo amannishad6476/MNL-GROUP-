@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mnl-group-customer-website.vercel.app/sitemap.xml

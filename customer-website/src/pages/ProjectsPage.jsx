@@ -2,7 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Calendar, CheckCircle2, Clock, ArrowRight } from 'lucide-react';
 import ImageWithFallback from '../components/common/ImageWithFallback';
+import SeoHead from '../components/common/SeoHead';
+import Breadcrumbs from '../components/common/Breadcrumbs';
 import { useSite } from '../context/SiteContext';
+import { buildBreadcrumbSchema } from '../utils/schema';
 
 export default function ProjectsPage() {
   const { projects, company } = useSite();
@@ -10,8 +13,12 @@ export default function ProjectsPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = `Our Projects | ${company.name}`;
-  }, [company]);
+  }, []);
+
+  const breadcrumbItems = [
+    { name: 'Home', url: '/' },
+    { name: 'Projects', url: '/projects' },
+  ];
 
   const filtered = activeTab === 'All'
     ? projects
@@ -19,8 +26,18 @@ export default function ProjectsPage() {
 
   return (
     <div className="pt-28 pb-20 bg-charcoal-950 min-h-screen">
+      <SeoHead
+        title={`Construction & Interior Project Showcase | ${company.name} Lucknow`}
+        description="Explore sample architectural blueprints, residential villa concepts, and turnkey home construction workflows designed by MNL GROUP for Lucknow & Uttar Pradesh."
+        keywords="Turnkey Construction Projects Lucknow, Residential Architecture Portfolio, Home Renovation Showcase"
+        canonicalPath="/projects"
+        schemas={[buildBreadcrumbSchema(breadcrumbItems)]}
+      />
       <div className="relative py-16 bg-charcoal-900 border-b border-charcoal-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <div className="mb-6 flex justify-center">
+            <Breadcrumbs items={breadcrumbItems} />
+          </div>
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-semibold tracking-widest uppercase mb-4">
             Physical Construction Track Record
           </div>

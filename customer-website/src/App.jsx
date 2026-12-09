@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { SiteProvider } from './context/SiteContext';
 
 import CustomerLayout from './components/common/CustomerLayout';
@@ -10,6 +10,10 @@ import ServiceDetailPage from './pages/ServiceDetailPage';
 import GalleryPage from './pages/GalleryPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ContactPage from './pages/ContactPage';
+import LucknowPage from './pages/LucknowPage';
+import LocationsPage from './pages/LocationsPage';
+import CityLocationPage from './pages/CityLocationPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
   return (
@@ -22,9 +26,12 @@ export default function App() {
           <Route path="/services/:slug" element={<ServiceDetailPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/lucknow" element={<LucknowPage />} />
+          <Route path="/locations" element={<LocationsPage />} />
+          <Route path="/locations/:citySlug" element={<CityLocationPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </SiteProvider>
   );

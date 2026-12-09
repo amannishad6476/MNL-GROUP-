@@ -19,13 +19,23 @@ import {
   CheckCircle2,
   PhoneCall,
   MessageCircle,
+  Mail,
+  MapPin,
   Sparkles,
   Check,
   ChevronRight,
   Info
 } from 'lucide-react';
 import ImageWithFallback from '../components/common/ImageWithFallback';
+import SeoHead from '../components/common/SeoHead';
+import Breadcrumbs from '../components/common/Breadcrumbs';
 import { useSite } from '../context/SiteContext';
+import {
+  buildServiceSchema,
+  buildBreadcrumbSchema,
+  buildLocalBusinessSchema,
+  SITE_BASE_URL
+} from '../utils/schema';
 
 export const ServiceIcon = ({ name, className = "w-6 h-6" }) => {
   switch (name) {
@@ -55,14 +65,17 @@ export default function ServiceDetailPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (service) {
-      document.title = `${service.title} | ${company.name}`;
-    }
-  }, [service, company]);
+  }, [slug]);
 
   if (!service) {
     return (
       <div className="pt-32 pb-24 min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
+        <SeoHead
+          title={`Service Not Found | ${company.name}`}
+          description="Requested service page was not found. Browse MNL GROUP home construction and architectural services."
+          canonicalPath={`/services/${slug || ''}`}
+          robots="noindex, follow"
+        />
         <h1 className="text-3xl font-serif font-bold text-warm-50 mb-4">Service Not Found</h1>
         <p className="text-warm-300 text-sm max-w-md mb-8">
           The requested service page does not exist or has been restructured. Browse our complete master service directory.
@@ -80,9 +93,21 @@ export default function ServiceDetailPage() {
 
   const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+917668415684';
   const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '918303719864';
+  const officialEmail = company.email || 'amannishad6476@gmail.com';
   const encodedWaMsg = encodeURIComponent(
-    `Hello MNL GROUP! I am interested in discussing your ${service.title} service (${service.categoryName}). Could you provide more details and consultation scheduling?`
+    `Hello MNL GROUP! I am interested in discussing your ${service.title} service (${service.categoryName}) in Lucknow / UP. Could you provide more details and consultation scheduling?`
   );
+  const mailtoServiceHref = `mailto:${officialEmail}?subject=${encodeURIComponent(
+    `MNL GROUP Enquiry - ${service.title}`
+  )}&body=${encodeURIComponent(
+    `Hello MNL GROUP,\n\nI would like to enquire about ${service.title} (${service.categoryName}).\nLocation (Lucknow / UP):\nPhone:\nProject Details:`
+  )}`;
+
+  const breadcrumbItems = [
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services' },
+    { name: service.title, url: `/services/${service.slug}` },
+  ];
 
   const related = services.filter(s =>
     (service.relatedServices || []).includes(s.slug) ||
@@ -91,17 +116,23 @@ export default function ServiceDetailPage() {
 
   return (
     <div className="pt-28 pb-24 bg-charcoal-950 min-h-screen">
+      <SeoHead
+        title={`${service.title} in Lucknow & Uttar Pradesh | ${company.name}`}
+        description={`${service.shortDesc} Serving Lucknow (Gomti Nagar, Indira Nagar, Aliganj, Hazratganj) and serviceable Uttar Pradesh cities.`}
+        keywords={`${service.title} in Lucknow, ${service.categoryName} Lucknow, MNL GROUP ${service.title}, Builders Uttar Pradesh`}
+        canonicalPath={`/services/${service.slug}`}
+        ogImage={service.image}
+        schemas={[
+          buildBreadcrumbSchema(breadcrumbItems),
+          buildServiceSchema(service, company, `${SITE_BASE_URL}/services/${service.slug}`),
+          buildLocalBusinessSchema(company, ['Lucknow', 'Uttar Pradesh']),
+        ]}
+      />
       {/* Top Breadcrumb Header */}
       <div className="relative py-14 bg-charcoal-900 border-b border-charcoal-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs text-warm-400 mb-6 flex-wrap">
-            <Link to="/" className="hover:text-gold-400 transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-charcoal-600" />
-            <Link to="/services" className="hover:text-gold-400 transition">Services</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-charcoal-600" />
-            <span className="text-gold-400">{service.categoryName}</span>
-            <ChevronRight className="w-3.5 h-3.5 text-charcoal-600" />
-            <span className="text-warm-200 font-medium truncate max-w-xs">{service.title}</span>
+          <div className="mb-6">
+            <Breadcrumbs items={breadcrumbItems} />
           </div>
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -239,6 +270,24 @@ export default function ServiceDetailPage() {
                   <PhoneCall className="w-4 h-4 text-gold-400" />
                   <span>Call: {company.phone}</span>
                 </a>
+
+                <a
+                  href={mailtoServiceHref}
+                  className="w-full py-3 rounded-xl bg-charcoal-800 border border-charcoal-700 hover:border-gold-500/40 text-warm-200 hover:text-gold-400 font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition"
+                >
+                  <Mail className="w-4 h-4 text-gold-400" />
+                  <span>Email: {officialEmail}</span>
+                </a>
+              </div>
+
+              <div className="pt-2 border-t border-charcoal-800 flex items-center justify-between text-xs">
+                <span className="text-warm-400 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-gold-400" />
+                  <span>Serving Lucknow & UP</span>
+                </span>
+                <Link to="/lucknow" className="text-gold-400 hover:underline font-semibold">
+                  View Coverage &rarr;
+                </Link>
               </div>
 
               <div className="p-3 rounded-xl bg-charcoal-950/60 border border-charcoal-800 text-[11px] text-warm-400 flex items-start gap-2">

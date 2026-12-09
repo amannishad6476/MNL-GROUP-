@@ -13,7 +13,10 @@ import {
   ArrowRight
 } from 'lucide-react';
 import ImageWithFallback from '../components/common/ImageWithFallback';
+import SeoHead from '../components/common/SeoHead';
+import Breadcrumbs from '../components/common/Breadcrumbs';
 import { useSite } from '../context/SiteContext';
+import { buildBreadcrumbSchema } from '../utils/schema';
 
 export default function GalleryPage() {
   const { gallery, categories, company } = useSite();
@@ -26,8 +29,12 @@ export default function GalleryPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = `Curated Design Gallery | ${company.name}`;
-  }, [company]);
+  }, []);
+
+  const breadcrumbItems = [
+    { name: 'Home', url: '/' },
+    { name: 'Design Gallery', url: '/gallery' },
+  ];
 
   useEffect(() => {
     const cat = searchParams.get('cat');
@@ -88,9 +95,19 @@ export default function GalleryPage() {
 
   return (
     <div className="pt-28 pb-24 bg-charcoal-950 min-h-screen">
+      <SeoHead
+        title={`Home Architecture, 3D Design & Interior Gallery | ${company.name}`}
+        description="Browse curated sample concepts across modern houses, luxury villas, 3D designs, house elevations, modular kitchens, living rooms, false ceilings & renovations."
+        keywords="3D House Design Gallery Lucknow, Modern House Elevation, Interior Design Ideas, Modular Kitchen Designs"
+        canonicalPath="/gallery"
+        schemas={[buildBreadcrumbSchema(breadcrumbItems)]}
+      />
       {/* Banner */}
       <div className="relative py-16 bg-charcoal-900 border-b border-charcoal-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <div className="mb-6 flex justify-center">
+            <Breadcrumbs items={breadcrumbItems} />
+          </div>
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-semibold tracking-widest uppercase mb-4">
             Visual Portfolio & 3D Blueprints
           </div>

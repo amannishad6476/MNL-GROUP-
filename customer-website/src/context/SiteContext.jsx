@@ -15,6 +15,7 @@ import {
   initialFaqs,
   initialSeo
 } from '../data/initialData';
+import { lucknowPageData, upCitiesData } from '../data/locationsData';
 
 const SiteContext = createContext();
 
@@ -33,6 +34,8 @@ export function SiteProvider({ children }) {
   const [team] = useState(initialTeam);
   const [faqs] = useState(initialFaqs);
   const [seo] = useState(initialSeo);
+  const [lucknowInfo] = useState(lucknowPageData);
+  const [upCities] = useState(upCitiesData);
 
   return (
     <SiteContext.Provider
@@ -51,6 +54,8 @@ export function SiteProvider({ children }) {
         team,
         faqs,
         seo,
+        lucknowInfo,
+        upCities,
       }}
     >
       {children}

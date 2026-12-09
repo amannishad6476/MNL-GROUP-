@@ -1,7 +1,14 @@
 import React, { useState } from 'react';
 import { ImageOff } from 'lucide-react';
 
-export default function ImageWithFallback({ src, alt, className = '', ...props }) {
+export default function ImageWithFallback({
+  src,
+  alt,
+  className = '',
+  loading = 'lazy',
+  decoding = 'async',
+  ...props
+}) {
   const [error, setError] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
@@ -23,7 +30,9 @@ export default function ImageWithFallback({ src, alt, className = '', ...props }
       ) : (
         <img
           src={src || fallbackSrc}
-          alt={alt || "MNL GROUP"}
+          alt={alt || "MNL GROUP Architecture & Home Construction"}
+          loading={loading}
+          decoding={decoding}
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
           className={`w-full h-full object-cover transition-opacity duration-500 ${

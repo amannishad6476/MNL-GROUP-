@@ -117,13 +117,29 @@ export default function AboutPreview() {
               ))}
             </div>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-6">
               <Link
                 to="/about"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-gold-400 hover:text-gold-300 tracking-wider uppercase group"
               >
                 <span>Read Full Company Profile & Leadership</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+              </Link>
+
+              <Link
+                to="/lucknow"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-warm-200 hover:text-gold-400 underline underline-offset-4 transition"
+              >
+                <span>Services in Lucknow</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+
+              <Link
+                to="/locations"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-warm-200 hover:text-gold-400 underline underline-offset-4 transition"
+              >
+                <span>UP Service Areas</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>

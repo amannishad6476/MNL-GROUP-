@@ -99,6 +99,16 @@ export default function ContactSection() {
 
   const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+917668415684';
   const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '918303719864';
+  const officialEmail = company.email || 'amannishad6476@gmail.com';
+
+  const generateMailtoHref = () => {
+    const srvText = formData.selectedServices.length > 0 ? formData.selectedServices.join(', ') : 'General Consultation';
+    const subject = encodeURIComponent(`MNL GROUP Project Enquiry - ${srvText}`);
+    const body = encodeURIComponent(
+      `Hello MNL GROUP,\n\nI would like to request a consultation.\n\nName: ${formData.name || 'Not provided'}\nPhone: ${formData.phone || 'Not provided'}\nProject Location: ${formData.location || 'Lucknow / UP'}\nSelected Services: ${srvText}\nNotes: ${formData.message || 'None'}\n\nPlease let me know your availability.`
+    );
+    return `mailto:${officialEmail}?subject=${subject}&body=${body}`;
+  };
 
   const generateWhatsAppMessage = () => {
     const srvText = formData.selectedServices.length > 0 ? formData.selectedServices.join(', ') : 'General Consultation';
@@ -177,23 +187,31 @@ Please schedule an estimate / discussion.`;
                 Connect directly with our senior project management office for initial floor plan reviews, site inspections, and turnkey quotations.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                 <a
                   href={`https://wa.me/${cleanWhatsApp}?text=${generateWhatsAppMessage()}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs uppercase tracking-wider shadow-lg shadow-emerald-950/50 transition-all hover:scale-102"
+                  className="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs uppercase tracking-wider shadow-lg shadow-emerald-950/50 transition-all hover:scale-102"
                 >
-                  <MessageCircle className="w-4 h-4 fill-current" />
-                  <span>Chat on WhatsApp</span>
+                  <MessageCircle className="w-4 h-4 fill-current shrink-0" />
+                  <span>WhatsApp</span>
                 </a>
 
                 <a
                   href={`tel:${cleanPhone}`}
-                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-charcoal-800 hover:bg-charcoal-750 border border-gold-500/40 text-warm-100 hover:text-gold-400 font-semibold text-xs uppercase tracking-wider transition-all"
+                  className="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-charcoal-800 hover:bg-charcoal-750 border border-gold-500/40 text-warm-100 hover:text-gold-400 font-semibold text-xs uppercase tracking-wider transition-all"
                 >
-                  <Phone className="w-4 h-4 text-gold-400" />
-                  <span>Call Us Now</span>
+                  <Phone className="w-4 h-4 text-gold-400 shrink-0" />
+                  <span>Call Now</span>
+                </a>
+
+                <a
+                  href={generateMailtoHref()}
+                  className="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-charcoal-800 hover:bg-charcoal-750 border border-gold-500/40 text-warm-100 hover:text-gold-400 font-semibold text-xs uppercase tracking-wider transition-all"
+                >
+                  <Mail className="w-4 h-4 text-gold-400 shrink-0" />
+                  <span>Email Us</span>
                 </a>
               </div>
 
@@ -201,7 +219,7 @@ Please schedule an estimate / discussion.`;
                 <div className="flex items-start gap-3.5">
                   <MapPin className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs uppercase tracking-wider text-warm-400 block font-semibold">Corporate Office</span>
+                    <span className="text-xs uppercase tracking-wider text-warm-400 block font-semibold">Primary Service Region</span>
                     <span className="text-warm-100">{company.address}</span>
                   </div>
                 </div>
@@ -459,6 +477,14 @@ Please schedule an estimate / discussion.`;
                         </>
                       )}
                     </button>
+
+                    <a
+                      href={generateMailtoHref()}
+                      className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-750 border border-gold-500/40 text-warm-100 hover:text-gold-400 font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition"
+                    >
+                      <Mail className="w-4 h-4 text-gold-400" />
+                      <span>Email Directly</span>
+                    </a>
 
                     <a
                       href={`https://wa.me/${cleanWhatsApp}?text=${generateWhatsAppMessage()}`}

@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   Check,
   MessageCircle,
+  Mail,
   Send,
   AlertCircle,
   Sparkles,
@@ -79,6 +80,16 @@ export default function BuildYourHome() {
   };
 
   const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '918303719864';
+  const officialEmail = company.email || 'amannishad6476@gmail.com';
+
+  const generateMailtoHref = () => {
+    const servicesList = selectedServices.length > 0 ? selectedServices.join(', ') : 'General Consultation';
+    const subject = encodeURIComponent(`MNL GROUP Build Your Home Enquiry - ${selectedServices.length} Services`);
+    const body = encodeURIComponent(
+      `Hello MNL GROUP,\n\nI would like to discuss the following selected services:\n${servicesList}\n\nClient Name: ${formData.name || 'Not provided'}\nPhone: ${formData.phone || 'Not provided'}\nProject Location: ${formData.location || 'Lucknow / UP'}\nNotes: ${formData.description || 'None'}\n\nPlease share consultation availability.`
+    );
+    return `mailto:${officialEmail}?subject=${subject}&body=${body}`;
+  };
 
   const generateWhatsAppMessage = () => {
     const servicesList = selectedServices.length > 0 ? selectedServices.join(', ') : 'Not selected yet';
@@ -348,7 +359,7 @@ Please provide an estimate and consultation slot.`;
                     required
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    placeholder="e.g. Sector 45, Gurugram"
+                    placeholder="e.g. Gomti Nagar, Lucknow, Uttar Pradesh"
                     className="w-full px-4 py-3 rounded-xl bg-charcoal-900 border border-charcoal-800 focus:border-gold-500 focus:outline-none text-warm-100 text-sm transition"
                   />
                 </div>
@@ -367,8 +378,16 @@ Please provide an estimate and consultation slot.`;
                 />
               </div>
 
-              {/* Action Buttons: Submit Form & WhatsApp Direct */}
+              {/* Action Buttons: Email, WhatsApp Direct & Submit */}
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-end gap-4">
+                <a
+                  href={generateMailtoHref()}
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-charcoal-850 hover:bg-charcoal-800 border border-gold-500/40 text-warm-100 hover:text-gold-400 font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2.5 transition"
+                >
+                  <Mail className="w-4 h-4 text-gold-400" />
+                  <span>Send via Email</span>
+                </a>
+
                 <a
                   href={`https://wa.me/${cleanWhatsApp}?text=${generateWhatsAppMessage()}`}
                   target="_blank"

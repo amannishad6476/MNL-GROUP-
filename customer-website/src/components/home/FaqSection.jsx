@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle, MessageCircle, PhoneCall } from 'lucide-react';
+import { ChevronDown, HelpCircle, MessageCircle, PhoneCall, Mail } from 'lucide-react';
 import SectionTitle from '../common/SectionTitle';
 import { useSite } from '../../context/SiteContext';
 
@@ -13,6 +13,7 @@ export default function FaqSection() {
 
   const cleanWhatsApp = company.whatsapp ? company.whatsapp.replace(/[^0-9]/g, '') : '918303719864';
   const cleanPhone = company.phone ? company.phone.replace(/[^0-9+]/g, '') : '+917668415684';
+  const officialEmail = company.email || 'amannishad6476@gmail.com';
 
   return (
     <section className="py-20 md:py-28 bg-charcoal-900 relative overflow-hidden" id="faqs">
@@ -78,7 +79,7 @@ export default function FaqSection() {
             </p>
           </div>
 
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center gap-3 flex-wrap">
             <a
               href={`tel:${cleanPhone}`}
               className="px-4 py-2.5 rounded-xl bg-charcoal-850 hover:bg-charcoal-800 border border-charcoal-700 text-warm-200 text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 transition"
@@ -94,6 +95,13 @@ export default function FaqSection() {
             >
               <MessageCircle className="w-3.5 h-3.5 fill-current" />
               <span>WhatsApp</span>
+            </a>
+            <a
+              href={`mailto:${officialEmail}`}
+              className="px-4 py-2.5 rounded-xl bg-charcoal-850 hover:bg-charcoal-800 border border-gold-500/40 text-warm-200 hover:text-gold-400 text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 transition"
+            >
+              <Mail className="w-3.5 h-3.5 text-gold-400" />
+              <span>Email Us</span>
             </a>
           </div>
         </div>

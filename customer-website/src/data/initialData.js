@@ -4,20 +4,24 @@
 export const initialCompanyInfo = {
   name: "MNL GROUP",
   tagline: "Building Dreams. Creating Futures.",
-  shortDescription: "Complete Home Construction, Architecture, Interior Design, Exterior Design, Renovation and Turnkey Solutions crafted with engineering precision and artistic mastery.",
+  shortDescription: "Complete Home Construction, Architecture, Interior Design, Exterior Design, Renovation and Turnkey Solutions crafted with engineering precision across Lucknow and Uttar Pradesh.",
   about: "MNL GROUP is a multidisciplinary architecture, civil construction, and interior design company dedicated to transforming visions into enduring architectural landmarks. We provide complete end-to-end home solutions—from initial plot soil testing and 2D/3D architectural planning to foundation engineering, turnkey construction, bespoke interiors, modular kitchens, and final key handover. Clients can engage our expertise for single specialized services or full turnkey living spaces.",
   mission: "To deliver world-class construction, design, and renovation solutions through relentless craftsmanship, transparent practices, locked BOQ pricing, and engineering innovation that exceeds client aspirations.",
-  vision: "To be the most respected and trusted construction and luxury design partner, shaping future-ready homes and setting modern architectural standards.",
+  vision: "To be the most respected and trusted construction and luxury design partner across Lucknow and Uttar Pradesh, shaping future-ready homes and setting modern architectural standards.",
   commitment: "We stand firmly on quality integrity, adhering to rigorous safety standards, premium-grade materials, stage-wise milestone deliveries, and transparent client communication at every step.",
   phone: "+91 76684 15684",
   altPhone: "+91 83037 19864",
   whatsapp: "+91 83037 19864",
-  whatsappMessage: "Hello MNL GROUP! I am interested in discussing a construction/design project with you.",
-  email: "contact@mnlgroup.com",
-  supportEmail: "support@mnlgroup.com",
-  address: "MNL Corporate Tower, Level 4, Prestige Avenue, Landmark City, India",
+  siteUrl: "https://mnl-group-customer-website.vercel.app",
+  whatsappMessage: "Hello MNL GROUP! I am interested in discussing a construction/design project in Lucknow / Uttar Pradesh.",
+  email: "amannishad6476@gmail.com",
+  supportEmail: "amannishad6476@gmail.com",
+  address: "Lucknow, Uttar Pradesh, India (Serving Lucknow & Serviceable UP Districts)",
+  city: "Lucknow",
+  state: "Uttar Pradesh",
+  country: "India",
   workingHours: "Monday - Saturday: 9:00 AM - 7:00 PM | Sunday: By Appointment",
-  licenseNumber: "ISO 9001:2015 Certified Builders & Architectural Planners",
+  licenseNumber: "Architecture, Construction & Interiors",
 };
 
 export const initialSocialLinks = [
@@ -383,7 +387,7 @@ export const initialServices = [
       { step: "03", title: "Interiors & Joinery", desc: "Install ceilings, kitchen, wardrobes, and marble." },
       { step: "04", title: "Deep Polish & Delivery", desc: "Thorough testing of all fixtures and key handover." }
     ],
-    relatedServices: ["residential-house-construction", "architecture-and-design", "kitchen-solutions"],
+    relatedServices: ["residential-house-construction", "architecture-and-design", "modular-kitchen"],
     image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
     featured: true,
     isSample: true,
@@ -540,7 +544,7 @@ export const initialServices = [
       { step: "03", title: "Material Finalization", desc: "Select laminates, veneers, fabrics, and marbles." },
       { step: "04", title: "Execution & Styling", desc: "Install joinery, lighting, and soft furnishings." }
     ],
-    relatedServices: ["kitchen-solutions", "furniture-and-woodwork", "ceiling-and-lighting"],
+    relatedServices: ["modular-kitchen", "furniture-and-woodwork", "ceiling-and-lighting"],
     image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80",
     featured: true,
     isSample: true,
@@ -736,7 +740,7 @@ export const initialServices = [
       { step: "03", title: "Joinery Crafting", desc: "Fabricate using calibrated plywood and hardware." },
       { step: "04", title: "Finishing & Polish", desc: "Mount shutters and apply melamine or PU coats." }
     ],
-    relatedServices: ["interior-design", "kitchen-solutions", "ceiling-and-lighting"],
+    relatedServices: ["interior-design", "modular-kitchen", "ceiling-and-lighting"],
     image: "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1200&q=80",
     featured: false,
     isSample: true,
@@ -933,7 +937,7 @@ export const initialServices = [
       { step: "03", title: "Adhesive Laying", desc: "Bed tiles using vibrating suction cups." },
       { step: "04", title: "Epoxy & Polish", desc: "Grout joints and polish with diamond discs." }
     ],
-    relatedServices: ["interior-design", "renovation", "residential-house-construction"],
+    relatedServices: ["interior-design", "home-renovation", "residential-house-construction"],
     image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
     featured: false,
     isSample: true,
@@ -1360,13 +1364,14 @@ export const initialFaqs = [
   {
     id: "faq-7",
     question: "How do I get an estimate or book a consultation?",
-    answer: "You can click 'Get Free Consultation', use our 'Build Your Home' selector, call us directly at +91 76684 15684, or message us on WhatsApp at +91 83037 19864 to chat directly with our project advisory team."
+    answer: "You can click 'Get Free Consultation', use our 'Build Your Home' selector, call us directly at +91 76684 15684, message us on WhatsApp at +91 83037 19864, or email amannishad6476@gmail.com to reach our project advisory team."
   }
 ];
 
 export const initialSeo = {
-  metaTitle: "MNL GROUP | Complete Home Construction, Architecture, Interiors & Renovation",
-  metaDescription: "Premier turnkey home construction, architectural 2D/3D design, luxury interior design, modular kitchens, and complete home renovation solutions.",
-  keywords: "home construction, architecture, 2d floor plans, 3d elevation design, interior design, modular kitchen, house painting, waterproofing, turnkey builders",
+  metaTitle: "MNL GROUP | House Construction, Architecture & Interior Design in Lucknow, UP",
+  metaDescription: "MNL GROUP offers complete home construction, 2D/3D architectural design, interior design, modular kitchens, painting, waterproofing & renovation in Lucknow and Uttar Pradesh.",
+  keywords: "House Construction in Lucknow, Home Construction Company in Lucknow, Interior Designer in Lucknow, 3D House Design in Lucknow, Modular Kitchen in Lucknow, Home Renovation in Lucknow, Turnkey Construction in Lucknow, MNL GROUP",
+  canonicalUrl: "https://mnl-group-customer-website.vercel.app/",
   ogImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
 };

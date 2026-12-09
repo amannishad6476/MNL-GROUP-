@@ -3,20 +3,40 @@ import { Link } from 'react-router-dom';
 import { Target, Eye, ShieldCheck, ArrowRight } from 'lucide-react';
 import SectionTitle from '../components/common/SectionTitle';
 import ImageWithFallback from '../components/common/ImageWithFallback';
+import SeoHead from '../components/common/SeoHead';
+import Breadcrumbs from '../components/common/Breadcrumbs';
 import { useSite } from '../context/SiteContext';
+import { buildBreadcrumbSchema, buildOrganizationSchema } from '../utils/schema';
 
 export default function AboutPage() {
-  const { company, team } = useSite();
+  const { company, team, socialLinks } = useSite();
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = `About Us | ${company.name}`;
-  }, [company]);
+  }, []);
+
+  const breadcrumbItems = [
+    { name: 'Home', url: '/' },
+    { name: 'About', url: '/about' },
+  ];
 
   return (
     <div className="pt-28 pb-20 bg-charcoal-950">
+      <SeoHead
+        title={`About MNL GROUP | Home Construction & Architecture in Lucknow, UP`}
+        description="Learn about MNL GROUP — a multidisciplinary architecture, civil construction, interior design, and home renovation company serving Lucknow and Uttar Pradesh."
+        keywords="About MNL GROUP, Home Construction Company in Lucknow, Architecture Firm Lucknow, Builders Uttar Pradesh"
+        canonicalPath="/about"
+        schemas={[
+          buildBreadcrumbSchema(breadcrumbItems),
+          buildOrganizationSchema(company, socialLinks),
+        ]}
+      />
       <div className="relative py-16 bg-charcoal-900 border-b border-charcoal-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <div className="mb-6 flex justify-center">
+            <Breadcrumbs items={breadcrumbItems} />
+          </div>
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-semibold tracking-widest uppercase mb-4">
             Legacy of Structural Precision
           </div>

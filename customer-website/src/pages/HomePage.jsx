@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import HeroSection from '../components/home/HeroSection';
 import AboutPreview from '../components/home/AboutPreview';
 import CompleteHomeSolutions from '../components/home/CompleteHomeSolutions';
@@ -13,19 +13,33 @@ import BuildYourHome from '../components/home/BuildYourHome';
 import CustomerReviews from '../components/home/CustomerReviews';
 import FaqSection from '../components/home/FaqSection';
 import ContactSection from '../components/home/ContactSection';
+import SeoHead from '../components/common/SeoHead';
 import { useSite } from '../context/SiteContext';
+import {
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  buildLocalBusinessSchema,
+  buildFaqSchema
+} from '../utils/schema';
 
 export default function HomePage() {
-  const { seo } = useSite();
-
-  useEffect(() => {
-    if (seo?.metaTitle) {
-      document.title = seo.metaTitle;
-    }
-  }, [seo]);
+  const { seo, company, socialLinks, faqs } = useSite();
 
   return (
     <div className="space-y-0">
+      <SeoHead
+        title={seo?.metaTitle}
+        description={seo?.metaDescription}
+        keywords={seo?.keywords}
+        canonicalPath="/"
+        ogImage={seo?.ogImage}
+        schemas={[
+          buildOrganizationSchema(company, socialLinks),
+          buildWebSiteSchema(company),
+          buildLocalBusinessSchema(company, ['Lucknow', 'Kanpur', 'Barabanki', 'Ayodhya', 'Uttar Pradesh']),
+          buildFaqSchema(faqs),
+        ]}
+      />
       {/* 1. Hero Carousel & Tagline */}
       <HeroSection />
 

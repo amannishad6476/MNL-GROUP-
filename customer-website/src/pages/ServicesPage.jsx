@@ -21,8 +21,11 @@ import {
   Sparkles
 } from 'lucide-react';
 import ImageWithFallback from '../components/common/ImageWithFallback';
+import SeoHead from '../components/common/SeoHead';
+import Breadcrumbs from '../components/common/Breadcrumbs';
 import { ServiceIcon } from './ServiceDetailPage';
 import { useSite } from '../context/SiteContext';
+import { buildBreadcrumbSchema } from '../utils/schema';
 
 export default function ServicesPage() {
   const { services, serviceCategories, company } = useSite();
@@ -33,8 +36,12 @@ export default function ServicesPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = `Comprehensive Services & Categories | ${company.name}`;
-  }, [company]);
+  }, []);
+
+  const breadcrumbItems = [
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services' },
+  ];
 
   useEffect(() => {
     const cat = searchParams.get('cat');
@@ -51,9 +58,19 @@ export default function ServicesPage() {
 
   return (
     <div className="pt-28 pb-24 bg-charcoal-950 min-h-screen">
+      <SeoHead
+        title={`13 Home Construction, Design & Renovation Services in Lucknow, UP | ${company.name}`}
+        description="Explore complete home solutions in Lucknow & Uttar Pradesh: House Construction, 2D/3D Architecture, Interior Design, Modular Kitchen, Painting, Waterproofing, Flooring & Renovation."
+        keywords="House Construction in Lucknow, Interior Designer in Lucknow, Modular Kitchen in Lucknow, 3D House Design in Lucknow, Home Renovation in Lucknow"
+        canonicalPath="/services"
+        schemas={[buildBreadcrumbSchema(breadcrumbItems)]}
+      />
       {/* Header Banner */}
       <div className="relative py-16 bg-charcoal-900 border-b border-charcoal-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <div className="mb-6 flex justify-center">
+            <Breadcrumbs items={breadcrumbItems} />
+          </div>
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-semibold tracking-widest uppercase mb-4">
             Complete Home Solutions
           </div>
