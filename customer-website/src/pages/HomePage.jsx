@@ -1,5 +1,6 @@
 import React from 'react';
 import HeroSection from '../components/home/HeroSection';
+import HomeSearchSection from '../components/home/HomeSearchSection';
 import AboutPreview from '../components/home/AboutPreview';
 import CompleteHomeSolutions from '../components/home/CompleteHomeSolutions';
 import CategoryShowcase from '../components/home/CategoryShowcase';
@@ -42,6 +43,9 @@ export default function HomePage() {
       />
       {/* 1. Hero Carousel & Tagline */}
       <HeroSection />
+
+      {/* Quick Smart Search Finder */}
+      <HomeSearchSection />
 
       {/* 2. Trust & Introduction */}
       <AboutPreview />

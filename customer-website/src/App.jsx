@@ -13,6 +13,7 @@ import ContactPage from './pages/ContactPage';
 import LucknowPage from './pages/LucknowPage';
 import LocationsPage from './pages/LocationsPage';
 import CityLocationPage from './pages/CityLocationPage';
+import SearchPage from './pages/SearchPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="/lucknow" element={<LucknowPage />} />
           <Route path="/locations" element={<LocationsPage />} />
           <Route path="/locations/:citySlug" element={<CityLocationPage />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

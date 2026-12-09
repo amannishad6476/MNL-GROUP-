@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, MessageCircle, Mail, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Phone, MessageCircle, Mail, Menu, X, ArrowUpRight, Search } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
+import SmartSearchBar from './SmartSearchBar';
 
 export default function Navbar() {
   const { company } = useSite();
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,10 +19,21 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on route change
+  // Close mobile menu and search overlay on route change
   useEffect(() => {
     setMobileMenuOpen(false);
-  }, [location.pathname]);
+    setSearchOpen(false);
+  }, [location.pathname, location.search]);
+
+  // Close search overlay on Escape key
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onEsc = (e) => {
+      if (e.key === 'Escape') setSearchOpen(false);
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [searchOpen]);
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -88,8 +101,21 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Action Buttons: Call Now, WhatsApp */}
-            <div className="hidden sm:flex items-center gap-3">
+            {/* Action Buttons: Search, Call Now, WhatsApp */}
+            <div className="hidden sm:flex items-center gap-2.5 lg:gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setSearchOpen((prev) => !prev);
+                }}
+                className="p-2.5 rounded-lg bg-charcoal-800/80 border border-gold-500/30 text-gold-400 hover:border-gold-400 hover:bg-gold-500 hover:text-charcoal-950 transition-all duration-200"
+                title="Search services & locations"
+                aria-label="Open website search"
+              >
+                <Search className="w-4 h-4" />
+              </button>
+
               <a
                 href={`tel:${cleanPhone}`}
                 className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-charcoal-800/80 border border-gold-500/25 text-warm-100 hover:border-gold-400 hover:text-gold-400 text-xs font-semibold tracking-wider uppercase transition-all duration-200"
@@ -111,18 +137,70 @@ export default function Navbar() {
               </a>
             </div>
 
-            {/* Mobile Menu Toggle Button */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg bg-charcoal-800 border border-gold-500/30 text-gold-400 hover:bg-charcoal-700 transition"
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            {/* Mobile Search & Menu Toggle Buttons */}
+            <div className="flex items-center gap-2 lg:hidden">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setSearchOpen(true);
+                }}
+                className="sm:hidden p-2 rounded-lg bg-charcoal-800 border border-gold-500/30 text-gold-400 hover:bg-charcoal-700 transition"
+                aria-label="Open search"
+              >
+                <Search className="w-5 h-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchOpen(false);
+                  setMobileMenuOpen(!mobileMenuOpen);
+                }}
+                className="p-2 rounded-lg bg-charcoal-800 border border-gold-500/30 text-gold-400 hover:bg-charcoal-700 transition"
+                aria-label="Toggle navigation menu"
+              >
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </div>
         </div>
       </header>
+
+      {/* Search Modal / Full-Width Mobile & Desktop Search Overlay */}
+      {searchOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-charcoal-950/85 backdrop-blur-md flex items-start justify-center p-4 sm:pt-24 overflow-y-auto"
+          onClick={() => setSearchOpen(false)}
+        >
+          <div
+            className="w-full max-w-3xl bg-charcoal-900 border border-gold-500/40 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-4 mt-4 sm:mt-0"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-charcoal-800 pb-3">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold-400">
+                <Search className="w-4 h-4" />
+                <span>Search MNL GROUP Services & Locations</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                className="p-1.5 rounded-lg bg-charcoal-850 hover:bg-charcoal-800 text-warm-300 hover:text-gold-400 transition"
+                aria-label="Close search overlay"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <SmartSearchBar
+              variant="navbar"
+              autoFocus
+              showChips
+              onClose={() => setSearchOpen(false)}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
