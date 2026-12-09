@@ -40,7 +40,7 @@ export default function ArchitectureShowcase() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/80 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/55 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-warm-300">
                 <span className="px-3 py-1 rounded-full bg-charcoal-900/80 border border-gold-500/30 text-gold-400 font-semibold backdrop-blur-md">
                   3D Villa Exterior Concept
@@ -58,7 +58,7 @@ export default function ArchitectureShowcase() {
                   alt="2D Architectural Blueprint"
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
-                <div className="absolute inset-0 bg-charcoal-950/40 group-hover:bg-transparent transition-colors" />
+                <div className="absolute inset-0 bg-charcoal-950/15 group-hover:bg-transparent transition-colors" />
                 <span className="absolute bottom-2.5 left-2.5 text-[10px] uppercase tracking-wider text-gold-400 bg-charcoal-900/90 px-2 py-0.5 rounded font-semibold">
                   2D Floor Blueprints
                 </span>
@@ -70,7 +70,7 @@ export default function ArchitectureShowcase() {
                   alt="3D Walkthrough View"
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
-                <div className="absolute inset-0 bg-charcoal-950/40 group-hover:bg-transparent transition-colors" />
+                <div className="absolute inset-0 bg-charcoal-950/15 group-hover:bg-transparent transition-colors" />
                 <span className="absolute bottom-2.5 left-2.5 text-[10px] uppercase tracking-wider text-gold-400 bg-charcoal-900/90 px-2 py-0.5 rounded font-semibold">
                   Photorealistic 3D Renders
                 </span>

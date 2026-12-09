@@ -154,7 +154,7 @@ export default function ServiceDetailPage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/55 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-warm-300">
                 <span className="px-3 py-1 rounded-full bg-charcoal-900/80 backdrop-blur-md border border-gold-500/30 text-gold-400 font-medium">
                   {service.title}

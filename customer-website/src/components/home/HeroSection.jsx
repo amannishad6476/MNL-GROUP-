@@ -34,28 +34,29 @@ export default function HeroSection() {
           <img
             src={banner.imageUrl}
             alt={banner.title}
-            className="w-full h-full object-cover object-center filter brightness-[0.45] contrast-105"
+            className="w-full h-full object-cover object-center brightness-95 contrast-[1.03]"
           />
         </div>
       ))}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/60 to-charcoal-950/40" />
-      <div className="absolute inset-0 bg-gradient-to-r from-charcoal-950/90 via-charcoal-950/50 to-transparent" />
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-charcoal-950 to-transparent pointer-events-none" />
+      {/* Balanced gradient overlay (~35-45% overall tint) so architectural imagery shines clearly while text stays crisp */}
+      <div className="absolute inset-0 bg-gradient-to-r from-charcoal-950/70 via-charcoal-950/35 to-charcoal-950/15" />
+      <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-charcoal-950/15 to-charcoal-950/30" />
+      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-charcoal-950 to-transparent pointer-events-none" />
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-charcoal-900/80 border border-gold-500/30 text-gold-400 text-xs md:text-sm font-semibold tracking-widest uppercase mb-6 shadow-lg backdrop-blur-md">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-charcoal-900/80 border border-gold-500/40 text-gold-300 text-xs md:text-sm font-semibold tracking-widest uppercase mb-6 shadow-lg backdrop-blur-md">
             <Sparkles className="w-4 h-4 text-gold-400" />
             <span>Complete Home Construction, Design & Renovation Solutions</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-extrabold text-warm-50 leading-[1.1] tracking-tight mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-extrabold text-warm-50 leading-[1.1] tracking-tight mb-6 drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)]">
             Building Dreams.{' '}
             <span className="block gold-gradient-text mt-1">Creating Futures.</span>
           </h1>
 
-          <p className="text-warm-200 text-base sm:text-lg md:text-xl font-light leading-relaxed mb-8 max-w-2xl">
+          <p className="text-warm-100 text-base sm:text-lg md:text-xl font-normal leading-relaxed mb-8 max-w-2xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
             From plot planning and 3D architectural blueprints to turnkey civil construction, luxury interiors, and full home renovation. Choose individual specialized services or complete turnkey living spaces.
           </p>
 
@@ -70,35 +71,35 @@ export default function HeroSection() {
 
             <Link
               to="/contact"
-              className="px-7 py-3.5 rounded-xl bg-charcoal-900/80 hover:bg-charcoal-850 border border-gold-500/40 hover:border-gold-400 text-warm-100 font-semibold text-sm tracking-wider uppercase flex items-center gap-2.5 backdrop-blur-md transition-all duration-300"
+              className="px-7 py-3.5 rounded-xl bg-charcoal-900/80 hover:bg-charcoal-850 border border-gold-500/45 hover:border-gold-400 text-warm-50 font-semibold text-sm tracking-wider uppercase flex items-center gap-2.5 backdrop-blur-md transition-all duration-300 shadow-lg"
             >
               <PhoneCall className="w-4 h-4 text-gold-400" />
               <span>Get Free Consultation</span>
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-gold-500/20 text-xs sm:text-sm">
-            <div className="flex items-center gap-2.5 text-warm-200">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-gold-500/25 text-xs sm:text-sm">
+            <div className="flex items-center gap-2.5 text-warm-100 drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
               <ShieldCheck className="w-5 h-5 text-gold-400 shrink-0" />
               <div>
                 <p className="font-semibold text-warm-50">Turnkey Quality</p>
-                <p className="text-xs text-warm-400">Structural integrity guarantee</p>
+                <p className="text-xs text-warm-200">Structural integrity guarantee</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 text-warm-200">
+            <div className="flex items-center gap-2.5 text-warm-100 drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
               <Award className="w-5 h-5 text-gold-400 shrink-0" />
               <div>
                 <p className="font-semibold text-warm-50">Precision Planning</p>
-                <p className="text-xs text-warm-400">2D/3D BIM architectural design</p>
+                <p className="text-xs text-warm-200">2D/3D BIM architectural design</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 text-warm-200 col-span-2 sm:col-span-1">
+            <div className="flex items-center gap-2.5 text-warm-100 col-span-2 sm:col-span-1 drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
               <Sparkles className="w-5 h-5 text-gold-400 shrink-0" />
               <div>
                 <p className="font-semibold text-warm-50">Locked BOQ</p>
-                <p className="text-xs text-warm-400">Zero hidden cost surprises</p>
+                <p className="text-xs text-warm-200">Zero hidden cost surprises</p>
               </div>
             </div>
           </div>

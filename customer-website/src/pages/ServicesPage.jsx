@@ -228,7 +228,7 @@ export default function ServicesPage() {
                       alt={service.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/65 via-charcoal-950/10 to-transparent" />
                     
                     <div className="absolute top-3 left-3 flex items-center gap-2">
                       <span className="px-2.5 py-1 rounded-full bg-charcoal-950/80 backdrop-blur-md border border-gold-500/30 text-gold-400 text-[10px] font-semibold uppercase tracking-wider">

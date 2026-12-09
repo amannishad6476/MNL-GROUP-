@@ -63,7 +63,7 @@ export default function ProjectsPage() {
                   alt={proj.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900 via-charcoal-900/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/70 via-charcoal-900/15 to-transparent" />
 
                 <div className="absolute top-4 left-4">
                   <span

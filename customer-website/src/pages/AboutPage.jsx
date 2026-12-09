@@ -59,7 +59,7 @@ export default function AboutPage() {
                 alt="MNL GROUP Architecture"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/80 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/55 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6">
                 <span className="px-3 py-1 rounded bg-charcoal-900/90 text-gold-400 text-xs font-semibold uppercase tracking-wider border border-gold-500/30">
                   {company.licenseNumber}
@@ -128,7 +128,7 @@ export default function AboutPage() {
                     alt={member.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/65 via-charcoal-950/10 to-transparent" />
                 </div>
                 <div className="p-5 space-y-2">
                   <span className="text-[10px] uppercase tracking-widest text-gold-400 font-semibold block">

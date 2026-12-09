@@ -47,7 +47,7 @@ export default function ConstructionRenovationShowcase() {
                   alt="Civil House Construction"
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/80 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/55 via-transparent to-transparent pointer-events-none" />
                 <span className="absolute top-3 left-3 text-[10px] uppercase tracking-wider text-gold-400 bg-charcoal-950/80 px-2.5 py-1 rounded backdrop-blur-md border border-gold-500/30 font-semibold">
                   Category A • Ground-Up Construction
                 </span>
@@ -95,7 +95,7 @@ export default function ConstructionRenovationShowcase() {
                   alt="Full Home Renovation"
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/80 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/55 via-transparent to-transparent pointer-events-none" />
                 <span className="absolute top-3 left-3 text-[10px] uppercase tracking-wider text-gold-400 bg-charcoal-950/80 px-2.5 py-1 rounded backdrop-blur-md border border-gold-500/30 font-semibold">
                   Category M • Turnkey Renovation
                 </span>

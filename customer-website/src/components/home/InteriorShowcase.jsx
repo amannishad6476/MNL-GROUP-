@@ -80,7 +80,7 @@ export default function InteriorShowcase() {
                     alt={item.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/65 via-transparent to-transparent pointer-events-none" />
                   <span className="absolute top-3 left-3 text-[10px] uppercase tracking-wider text-gold-400 bg-charcoal-950/80 px-2.5 py-1 rounded backdrop-blur-md border border-gold-500/30 font-semibold">
                     {item.category}
                   </span>
