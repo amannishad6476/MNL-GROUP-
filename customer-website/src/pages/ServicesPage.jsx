@@ -23,6 +23,7 @@ import {
 import ImageWithFallback from '../components/common/ImageWithFallback';
 import SeoHead from '../components/common/SeoHead';
 import Breadcrumbs from '../components/common/Breadcrumbs';
+import CategoryCard from '../components/common/CategoryCard';
 import { ServiceIcon } from './ServiceDetailPage';
 import { useSite } from '../context/SiteContext';
 import { buildBreadcrumbSchema } from '../utils/schema';
@@ -154,57 +155,13 @@ export default function ServicesPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
               {serviceCategories.map((cat) => (
-                <div
+                <CategoryCard
                   key={cat.id}
+                  category={cat}
                   onClick={() => setSelectedCategory(cat.name)}
-                  className="p-6 rounded-2xl bg-charcoal-900 border border-charcoal-800 hover:border-gold-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between hover:-translate-y-1"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-charcoal-850 border border-gold-500/30 text-gold-400 flex items-center justify-center group-hover:bg-gold-500 group-hover:text-charcoal-950 transition-colors shadow-sm">
-                        <ServiceIcon name={cat.icon} className="w-6 h-6" />
-                      </div>
-                      <span className="font-serif font-black text-2xl text-charcoal-700 group-hover:text-gold-400/30 transition-colors">
-                        {cat.code}
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg font-serif font-bold text-warm-50 group-hover:text-gold-400 transition">
-                      {cat.name}
-                    </h3>
-                    <p className="text-xs text-warm-400 mt-2 line-clamp-2 leading-relaxed">
-                      {cat.shortDesc}
-                    </p>
-
-                    <div className="mt-4 pt-4 border-t border-charcoal-800/80">
-                      <span className="text-[11px] text-warm-400 uppercase tracking-wider block mb-2 font-medium">
-                        Sub-services ({cat.subServices.length}):
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {cat.subServices.slice(0, 3).map((sub, i) => (
-                          <span
-                            key={i}
-                            className="px-2 py-0.5 rounded bg-charcoal-850 text-[10px] text-warm-300 border border-charcoal-800"
-                          >
-                            {sub}
-                          </span>
-                        ))}
-                        {cat.subServices.length > 3 && (
-                          <span className="text-[10px] text-gold-400 self-center">
-                            +{cat.subServices.length - 3} more
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between text-xs text-gold-400 font-semibold pt-2">
-                    <span>View Category Services</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
+                />
               ))}
             </div>
           </div>
