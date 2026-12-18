@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Lock, Mail, ArrowRight, ShieldCheck, Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { Lock, Mail, ArrowRight, ShieldCheck, Eye, EyeOff, AlertCircle, ServerCrash } from 'lucide-react';
 import { useAdminAuth } from '../context/AdminAuthContext';
+import { ApiService } from '../data/apiService';
 
 export default function AdminLoginPage() {
   const { login, isAuthenticated } = useAdminAuth();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState('admin@mnlgroup.com');
-  const [password, setPassword] = useState('admin123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -19,18 +20,18 @@ export default function AdminLoginPage() {
     }
   }, [isAuthenticated, navigate]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setLoading(true);
 
-    const result = login(email, password);
+    const result = await login(email, password);
     setLoading(false);
 
     if (result.success) {
-      navigate('/');
+      navigate('/', { replace: true });
     } else {
-      setError(result.error);
+      setError(result.error || 'Invalid credentials.');
     }
   };
 
@@ -53,19 +54,28 @@ export default function AdminLoginPage() {
           </p>
         </div>
 
-        <div className="mb-6 p-4 rounded-xl bg-charcoal-850 border border-charcoal-700/80 text-xs text-warm-300 space-y-1">
-          <div className="flex items-center gap-2 text-gold-400 font-semibold mb-1">
-            <ShieldCheck className="w-4 h-4" />
-            <span>Frontend Admin Access</span>
+        {!ApiService.isConfigured ? (
+          <div className="mb-6 p-4 rounded-xl bg-amber-950/50 border border-amber-500/40 text-xs text-amber-200 space-y-1">
+            <div className="flex items-center gap-2 text-amber-400 font-semibold">
+              <ServerCrash className="w-4 h-4 shrink-0" />
+              <span>Backend API URL Not Configured</span>
+            </div>
+            <p className="text-[11px] text-amber-200/80 leading-relaxed">
+              Set <code className="text-amber-300">VITE_API_URL</code> in your environment (e.g.{' '}
+              <code className="text-amber-300">http://localhost:5000</code> locally or your Render URL on Vercel) to enable authentication.
+            </p>
           </div>
-          <p className="text-[11px] text-warm-400 leading-relaxed">
-            Secure session token state in memory (no passwords stored in localStorage).
-          </p>
-          <div className="pt-1 font-mono text-[11px] text-warm-200">
-            <p>Email: <span className="text-gold-400">admin@mnlgroup.com</span></p>
-            <p>Password: <span className="text-gold-400">admin123</span></p>
+        ) : (
+          <div className="mb-6 p-4 rounded-xl bg-charcoal-850 border border-charcoal-700/80 text-xs text-warm-300 space-y-1">
+            <div className="flex items-center gap-2 text-gold-400 font-semibold mb-1">
+              <ShieldCheck className="w-4 h-4" />
+              <span>Protected Administrator Access</span>
+            </div>
+            <p className="text-[11px] text-warm-400 leading-relaxed">
+              Authenticated via encrypted JWT sessions against the MNL GROUP backend. Credentials are never stored in browser storage.
+            </p>
           </div>
-        </div>
+        )}
 
         {error && (
           <div className="mb-6 p-3.5 rounded-xl bg-red-950/60 border border-red-500/40 text-red-200 text-xs flex items-center gap-2">
@@ -85,6 +95,8 @@ export default function AdminLoginPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                placeholder="admin@mnlgroup.com"
+                autoComplete="email"
                 required
                 className="w-full pl-10 pr-4 py-3 rounded-xl bg-charcoal-850 border border-charcoal-700 focus:border-gold-500 focus:outline-none text-warm-100 text-sm transition"
               />
@@ -98,15 +110,18 @@ export default function AdminLoginPage() {
             <div className="relative">
               <Lock className="w-4 h-4 text-warm-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
-                type={showPassword ? "text" : "password"}
+                type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter administrator password"
+                autoComplete="current-password"
                 required
                 className="w-full pl-10 pr-10 py-3 rounded-xl bg-charcoal-850 border border-charcoal-700 focus:border-gold-500 focus:outline-none text-warm-100 text-sm transition"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 text-warm-400 hover:text-warm-100"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -117,10 +132,10 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-charcoal-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 gold-glow-btn transition-all duration-300 mt-2"
+            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 disabled:opacity-60 text-charcoal-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 gold-glow-btn transition-all duration-300 mt-2"
           >
             {loading ? (
-              <span>Verifying Session...</span>
+              <span>Verifying Credentials...</span>
             ) : (
               <>
                 <span>Sign In to Admin Portal</span>

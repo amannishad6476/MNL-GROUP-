@@ -1,16 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdminData } from '../context/AdminDataContext';
-import { Storage } from '../data/storage';
+import { ApiService } from '../data/apiService';
 import { Share2, Save, CheckCircle2, Globe } from 'lucide-react';
 
 export default function SocialMediaLinks() {
-  const { socialLinks } = useAdminData();
+  const { socialLinks, refresh } = useAdminData();
   const [formData, setFormData] = useState({ ...socialLinks });
   const [saved, setSaved] = useState(false);
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    setFormData({ ...socialLinks });
+  }, [socialLinks]);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    Storage.saveSocialLinks(formData);
+    await ApiService.updateSocialLinks(formData);
+    await refresh();
     setSaved(true);
     setTimeout(() => setSaved(false), 3000);
   };

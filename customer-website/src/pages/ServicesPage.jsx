@@ -23,6 +23,7 @@ import {
 import ImageWithFallback from '../components/common/ImageWithFallback';
 import SeoHead from '../components/common/SeoHead';
 import Breadcrumbs from '../components/common/Breadcrumbs';
+import DataStatusBanner from '../components/common/DataStatusBanner';
 import CategoryCard from '../components/common/CategoryCard';
 import { ServiceIcon } from './ServiceDetailPage';
 import { useSite } from '../context/SiteContext';
@@ -100,6 +101,8 @@ export default function ServicesPage() {
           </div>
         </div>
       </div>
+
+      <DataStatusBanner />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-16">
         
@@ -188,6 +191,23 @@ export default function ServicesPage() {
             )}
           </div>
 
+          {filteredServices.length === 0 ? (
+            <div className="py-16 text-center space-y-3 bg-charcoal-900/60 rounded-2xl border border-charcoal-800">
+              <h3 className="text-lg font-serif font-bold text-warm-100">
+                No services found in "{selectedCategory}"
+              </h3>
+              <p className="text-xs text-warm-400">
+                Try another service category or reset your filter.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSelectedCategory('All')}
+                className="mt-2 px-5 py-2.5 rounded-xl bg-charcoal-800 text-xs font-semibold uppercase text-gold-400 hover:bg-gold-500 hover:text-charcoal-950 transition"
+              >
+                Show All Services
+              </button>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredServices.map((service) => (
               <div
@@ -256,6 +276,7 @@ export default function ServicesPage() {
               </div>
             ))}
           </div>
+          )}
         </div>
 
         {/* Multi-Service Banner Callout */}

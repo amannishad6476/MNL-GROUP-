@@ -1,17 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdminData } from '../context/AdminDataContext';
-import { Storage } from '../data/storage';
+import { ApiService } from '../data/apiService';
 import ImageUploadField from '../components/ImageUploadField';
 import { Globe2, Save, CheckCircle2, Search } from 'lucide-react';
 
 export default function SeoSettings() {
-  const { seo } = useAdminData();
+  const { seo, refresh } = useAdminData();
   const [formData, setFormData] = useState({ ...seo });
   const [saved, setSaved] = useState(false);
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    setFormData({ ...seo });
+  }, [seo]);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    Storage.saveSeo(formData);
+    await ApiService.updateSeo(formData);
+    await refresh();
     setSaved(true);
     setTimeout(() => setSaved(false), 3000);
   };

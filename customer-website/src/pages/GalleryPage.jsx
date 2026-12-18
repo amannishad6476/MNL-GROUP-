@@ -15,6 +15,7 @@ import {
 import ImageWithFallback from '../components/common/ImageWithFallback';
 import SeoHead from '../components/common/SeoHead';
 import Breadcrumbs from '../components/common/Breadcrumbs';
+import DataStatusBanner from '../components/common/DataStatusBanner';
 import { useSite } from '../context/SiteContext';
 import { buildBreadcrumbSchema } from '../utils/schema';
 
@@ -124,6 +125,8 @@ export default function GalleryPage() {
           </div>
         </div>
       </div>
+
+      <DataStatusBanner />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-10">
         

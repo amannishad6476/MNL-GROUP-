@@ -1,0 +1,211 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("Super Administrator")
+  avatar       String    @default("")
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model ServiceCategory {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  name        String    @unique
+  title       String
+  slug        String    @unique
+  icon        String    @default("Building2")
+  shortDesc   String
+  longDesc    String    @default("")
+  image       String    @default("")
+  imagePublicId String?
+  subServices Json      @default("[]")
+  sortOrder   Int       @default(0)
+  active      Boolean   @default(true)
+  services    Service[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Service {
+  id              String           @id @default(cuid())
+  title           String
+  slug            String           @unique
+  categoryCode    String           @default("A")
+  categoryName    String
+  categoryId      String?
+  categoryRel     ServiceCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  icon            String           @default("Building2")
+  tagline         String           @default("")
+  shortDesc       String
+  fullDesc        String           @default("")
+  features        Json             @default("[]")
+  deliverables    Json             @default("[]")
+  benefits        Json             @default("[]")
+  workingProcess  Json             @default("[]")
+  relatedServices Json             @default("[]")
+  image           String           @default("")
+  imagePublicId   String?
+  featured        Boolean          @default(false)
+  isSample        Boolean          @default(true)
+  active          Boolean          @default(true)
+  sortOrder       Int              @default(0)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+}
+
+model GalleryCategory {
+  id        String        @id @default(cuid())
+  name      String        @unique
+  slug      String        @unique
+  sortOrder Int           @default(0)
+  items     GalleryItem[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model GalleryItem {
+  id            String           @id @default(cuid())
+  title         String
+  category      String
+  categoryId    String?
+  categoryRel   GalleryCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  image         String
+  imagePublicId String?
+  mediaType     String           @default("image")
+  description   String           @default("")
+  featured      Boolean          @default(false)
+  isSample      Boolean          @default(true)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+}
+
+model Project {
+  id            String   @id @default(cuid())
+  title         String
+  category      String
+  status        String   @default("Completed")
+  location      String
+  area          String   @default("")
+  timeline      String   @default("")
+  image         String
+  imagePublicId String?
+  description   String   @default("")
+  gallery       Json     @default("[]")
+  scope         Json     @default("[]")
+  featured      Boolean  @default(false)
+  isSample      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model CustomerEnquiry {
+  id             String   @id @default(cuid())
+  name           String
+  phone          String
+  email          String   @default("")
+  location       String   @default("")
+  service        String   @default("")
+  services       Json     @default("[]")
+  type           String   @default("General Enquiry")
+  message        String   @default("")
+  attachmentName String?
+  status         String   @default("New")
+  notes          String   @default("")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Testimonial {
+  id                String   @id @default(cuid())
+  name              String
+  role              String   @default("Homeowner")
+  projectType       String   @default("")
+  rating            Int      @default(5)
+  dateLabel         String   @default("Verified Client")
+  comment           String
+  avatar            String   @default("")
+  avatarPublicId    String?
+  isDemoPlaceholder Boolean  @default(false)
+  published         Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model HomepageBanner {
+  id                  String   @id @default(cuid())
+  title               String
+  subtitle            String   @default("")
+  badge               String   @default("")
+  description         String   @default("")
+  imageUrl            String
+  imagePublicId       String?
+  primaryButtonText   String   @default("Explore Services")
+  primaryButtonLink   String   @default("/services")
+  secondaryButtonText String   @default("Contact Us")
+  secondaryButtonLink String   @default("/contact")
+  sortOrder           Int      @default(0)
+  active              Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model TeamMember {
+  id            String   @id @default(cuid())
+  name          String
+  role          String
+  experience    String   @default("")
+  image         String   @default("")
+  imagePublicId String?
+  bio           String   @default("")
+  active        Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model CompanyInfo {
+  id               String   @id @default("primary")
+  name             String
+  tagline          String
+  siteUrl          String   @default("https://mnl-group-customer-website.vercel.app")
+  shortDescription String
+  about            String
+  mission          String
+  vision           String
+  commitment       String
+  phone            String
+  altPhone         String   @default("")
+  whatsapp         String
+  whatsappMessage  String   @default("")
+  email            String
+  supportEmail     String   @default("")
+  address          String
+  city             String   @default("Lucknow")
+  state            String   @default("Uttar Pradesh")
+  country          String   @default("India")
+  workingHours     String
+  licenseNumber    String   @default("")
+  updatedAt        DateTime @updatedAt
+}
+
+model WebsiteSetting {
+  id          String   @id @default("primary")
+  socialLinks Json     @default("[]")
+  seo         Json     @default("{}")
+  whyChooseUs Json     @default("[]")
+  processSteps Json    @default("[]")
+  faqs        Json     @default("[]")
+  updatedAt   DateTime @updatedAt
+}

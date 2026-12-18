@@ -1,18 +1,33 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdminData } from '../context/AdminDataContext';
-import { Storage } from '../data/storage';
-import { FileText, Save, CheckCircle2 } from 'lucide-react';
+import { ApiService } from '../data/apiService';
+import { FileText, Save, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export default function WebsiteContent() {
-  const { company } = useAdminData();
+  const { company, refresh } = useAdminData();
   const [formData, setFormData] = useState({ ...company });
   const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    setFormData({ ...company });
+  }, [company]);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    Storage.saveCompany(formData);
-    setSaved(true);
-    setTimeout(() => setSaved(false), 3000);
+    setSaving(true);
+    setError('');
+    try {
+      await ApiService.updateCompany(formData);
+      await refresh();
+      setSaved(true);
+      setTimeout(() => setSaved(false), 3000);
+    } catch (err) {
+      setError(err?.message || 'Failed to save website content.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (

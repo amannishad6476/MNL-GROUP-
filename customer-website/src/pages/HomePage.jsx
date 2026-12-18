@@ -16,6 +16,7 @@ import FaqSection from '../components/home/FaqSection';
 import InstagramSection from '../components/home/InstagramSection';
 import ContactSection from '../components/home/ContactSection';
 import SeoHead from '../components/common/SeoHead';
+import DataStatusBanner from '../components/common/DataStatusBanner';
 import { useSite } from '../context/SiteContext';
 import {
   buildOrganizationSchema,
@@ -44,6 +45,9 @@ export default function HomePage() {
       />
       {/* 1. Hero Carousel & Tagline */}
       <HeroSection />
+
+      {/* Live API Sync Status / Error Retry Banner (only visible when loading/errored) */}
+      <DataStatusBanner />
 
       {/* Quick Smart Search Finder */}
       <HomeSearchSection />

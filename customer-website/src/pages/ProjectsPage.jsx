@@ -4,6 +4,7 @@ import { MapPin, Calendar, CheckCircle2, Clock, ArrowRight } from 'lucide-react'
 import ImageWithFallback from '../components/common/ImageWithFallback';
 import SeoHead from '../components/common/SeoHead';
 import Breadcrumbs from '../components/common/Breadcrumbs';
+import DataStatusBanner from '../components/common/DataStatusBanner';
 import { useSite } from '../context/SiteContext';
 import { buildBreadcrumbSchema } from '../utils/schema';
 
@@ -50,6 +51,8 @@ export default function ProjectsPage() {
         </div>
       </div>
 
+      <DataStatusBanner />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-12">
         <div className="flex items-center justify-center gap-3">
           {['All', 'Completed', 'Ongoing'].map((status) => (
@@ -68,6 +71,25 @@ export default function ProjectsPage() {
           ))}
         </div>
 
+        {filtered.length === 0 ? (
+          <div className="py-20 text-center space-y-3 bg-charcoal-900/60 rounded-2xl border border-charcoal-800">
+            <h3 className="text-lg font-serif font-bold text-warm-100">
+              No projects currently listed under "{activeTab}"
+            </h3>
+            <p className="text-xs text-warm-400">
+              Switch filter tabs or contact our team for a project walkthrough.
+            </p>
+            {activeTab !== 'All' && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('All')}
+                className="mt-2 px-5 py-2.5 rounded-xl bg-charcoal-800 text-xs font-semibold uppercase text-gold-400 hover:bg-gold-500 hover:text-charcoal-950 transition"
+              >
+                Show All Projects
+              </button>
+            )}
+          </div>
+        ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {filtered.map((proj) => (
             <div
@@ -168,6 +190,7 @@ export default function ProjectsPage() {
             </div>
           ))}
         </div>
+        )}
       </div>
     </div>
   );

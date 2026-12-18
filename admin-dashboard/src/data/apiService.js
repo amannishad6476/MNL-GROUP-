@@ -1,175 +1,313 @@
-/**
- * MNL GROUP Admin Dashboard - Clean API Integration Layer
- * 
- * Supports seamless connection to future Node.js/Express backend on Render.
- * When VITE_API_URL is configured, fetches from live API endpoints;
- * otherwise uses client storage adapter with simulated async promises.
- */
+// MNL GROUP Admin Dashboard REST API Service
+// Connects to Node.js + Express + Prisma (Neon PostgreSQL) + Cloudinary backend.
 
-import { Storage } from './storage';
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const TOKEN_STORAGE_KEY = 'mnl_admin_token';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '';
+export function getAuthToken() {
+  return sessionStorage.getItem(TOKEN_STORAGE_KEY) || '';
+}
 
-const simulateNetwork = (data, delay = 120) =>
-  new Promise((resolve) => setTimeout(() => resolve({ success: true, data }), delay));
+export function setAuthToken(token) {
+  if (token) {
+    sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+  } else {
+    sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+  }
+}
+
+export function clearAuthToken() {
+  sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+}
+
+let onUnauthorizedHandler = null;
+export function registerUnauthorizedHandler(handler) {
+  onUnauthorizedHandler = handler;
+}
+
+async function apiRequest(path, { method = 'GET', body, headers = {}, isFormData = false } = {}) {
+  if (!API_BASE_URL) {
+    throw new Error(
+      'Backend API URL (VITE_API_URL) is not configured. Set VITE_API_URL in admin-dashboard/.env to connect to the MNL GROUP backend.'
+    );
+  }
+
+  const token = getAuthToken();
+  const requestHeaders = {
+    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...headers,
+  };
+
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method,
+    headers: requestHeaders,
+    body: isFormData ? body : body !== undefined ? JSON.stringify(body) : undefined,
+  });
+
+  let payload = null;
+  try {
+    payload = await response.json();
+  } catch {
+    payload = null;
+  }
+
+  if (response.status === 401) {
+    clearAuthToken();
+    if (typeof onUnauthorizedHandler === 'function') {
+      onUnauthorizedHandler();
+    }
+    throw new Error(payload?.error || 'Session expired or invalid credentials. Please sign in again.');
+  }
+
+  if (!response.ok || (payload && payload.success === false)) {
+    const detailMsg = Array.isArray(payload?.details) && payload.details.length > 0
+      ? payload.details.map((d) => `${d.path || d.field || 'field'}: ${d.message}`).join('; ')
+      : '';
+    throw new Error(detailMsg || payload?.error || `Request failed with status ${response.status}`);
+  }
+
+  return payload;
+}
 
 export const ApiService = {
-  // Services
-  getServices: async () => simulateNetwork(Storage.getServices()),
-  createService: async (service) => {
-    const list = Storage.getServices();
-    const newService = { ...service, id: `srv-${Date.now()}` };
-    Storage.saveServices([newService, ...list]);
-    return simulateNetwork(newService);
-  },
-  updateService: async (id, updatedFields) => {
-    const list = Storage.getServices();
-    const updated = list.map((s) => (s.id === id ? { ...s, ...updatedFields } : s));
-    Storage.saveServices(updated);
-    return simulateNetwork(updated.find((s) => s.id === id));
-  },
-  deleteService: async (id) => {
-    const list = Storage.getServices();
-    Storage.saveServices(list.filter((s) => s.id !== id));
-    return simulateNetwork({ deletedId: id });
+  baseUrl: API_BASE_URL,
+  isConfigured: Boolean(API_BASE_URL),
+
+  // ==========================================
+  // HEALTH & AUTHENTICATION
+  // ==========================================
+  async checkHealth() {
+    if (!API_BASE_URL) return { success: false, configured: false };
+    const res = await fetch(`${API_BASE_URL}/api/health`);
+    return res.json();
   },
 
-  // Projects
-  getProjects: async () => simulateNetwork(Storage.getProjects()),
-  createProject: async (project) => {
-    const list = Storage.getProjects();
-    const newProject = { ...project, id: `proj-${Date.now()}` };
-    Storage.saveProjects([newProject, ...list]);
-    return simulateNetwork(newProject);
-  },
-  updateProject: async (id, updatedFields) => {
-    const list = Storage.getProjects();
-    const updated = list.map((p) => (p.id === id ? { ...p, ...updatedFields } : p));
-    Storage.saveProjects(updated);
-    return simulateNetwork(updated.find((p) => p.id === id));
-  },
-  deleteProject: async (id) => {
-    const list = Storage.getProjects();
-    Storage.saveProjects(list.filter((p) => p.id !== id));
-    return simulateNetwork({ deletedId: id });
+  async login(email, password) {
+    const res = await apiRequest('/api/auth/login', {
+      method: 'POST',
+      body: { email, password },
+    });
+    if (res.token) {
+      setAuthToken(res.token);
+    }
+    return res;
   },
 
-  // Gallery
-  getGallery: async () => simulateNetwork(Storage.getGallery()),
-  createGalleryItem: async (item) => {
-    const list = Storage.getGallery();
-    const newItem = { ...item, id: `gal-${Date.now()}` };
-    Storage.saveGallery([newItem, ...list]);
-    return simulateNetwork(newItem);
-  },
-  updateGalleryItem: async (id, updatedFields) => {
-    const list = Storage.getGallery();
-    const updated = list.map((g) => (g.id === id ? { ...g, ...updatedFields } : g));
-    Storage.saveGallery(updated);
-    return simulateNetwork(updated.find((g) => g.id === id));
-  },
-  deleteGalleryItem: async (id) => {
-    const list = Storage.getGallery();
-    Storage.saveGallery(list.filter((g) => g.id !== id));
-    return simulateNetwork({ deletedId: id });
+  async getMe() {
+    return apiRequest('/api/auth/me');
   },
 
-  // Categories
-  getCategories: async () => simulateNetwork(Storage.getCategories()),
-  createCategory: async (category) => {
-    const list = Storage.getCategories();
-    const newCat = { ...category, id: `cat-${Date.now()}`, count: 0 };
-    Storage.saveCategories([...list, newCat]);
-    return simulateNetwork(newCat);
-  },
-  updateCategory: async (id, updatedFields) => {
-    const list = Storage.getCategories();
-    const updated = list.map((c) => (c.id === id ? { ...c, ...updatedFields } : c));
-    Storage.saveCategories(updated);
-    return simulateNetwork(updated.find((c) => c.id === id));
-  },
-  deleteCategory: async (id) => {
-    const list = Storage.getCategories();
-    Storage.saveCategories(list.filter((c) => c.id !== id));
-    return simulateNetwork({ deletedId: id });
+  async updateProfile(profileData) {
+    return apiRequest('/api/auth/profile', {
+      method: 'PUT',
+      body: profileData,
+    });
   },
 
-  // Enquiries
-  getEnquiries: async () => simulateNetwork(Storage.getEnquiries()),
-  updateEnquiryStatus: async (id, status) => {
-    const list = Storage.getEnquiries();
-    const updated = list.map((e) => (e.id === id ? { ...e, status } : e));
-    Storage.saveEnquiries(updated);
-    return simulateNetwork({ id, status });
-  },
-  deleteEnquiry: async (id) => {
-    const list = Storage.getEnquiries();
-    Storage.saveEnquiries(list.filter((e) => e.id !== id));
-    return simulateNetwork({ deletedId: id });
+  async changePassword(currentPassword, newPassword) {
+    return apiRequest('/api/auth/change-password', {
+      method: 'POST',
+      body: { currentPassword, newPassword },
+    });
   },
 
-  // Reviews
-  getReviews: async () => simulateNetwork(Storage.getReviews()),
-  createReview: async (review) => {
-    const list = Storage.getReviews();
-    const newReview = { ...review, id: `rev-${Date.now()}` };
-    Storage.saveReviews([newReview, ...list]);
-    return simulateNetwork(newReview);
-  },
-  updateReview: async (id, updatedFields) => {
-    const list = Storage.getReviews();
-    const updated = list.map((r) => (r.id === id ? { ...r, ...updatedFields } : r));
-    Storage.saveReviews(updated);
-    return simulateNetwork(updated.find((r) => r.id === id));
-  },
-  deleteReview: async (id) => {
-    const list = Storage.getReviews();
-    Storage.saveReviews(list.filter((r) => r.id !== id));
-    return simulateNetwork({ deletedId: id });
+  // ==========================================
+  // ADMIN BOOTSTRAP (ALL COLLECTIONS)
+  // ==========================================
+  async bootstrap() {
+    const res = await apiRequest('/api/admin/bootstrap');
+    return res.data;
   },
 
-  // Team
-  getTeam: async () => simulateNetwork(Storage.getTeam()),
-  createTeamMember: async (member) => {
-    const list = Storage.getTeam();
-    const newMember = { ...member, id: `team-${Date.now()}` };
-    Storage.saveTeam([...list, newMember]);
-    return simulateNetwork(newMember);
-  },
-  updateTeamMember: async (id, updatedFields) => {
-    const list = Storage.getTeam();
-    const updated = list.map((m) => (m.id === id ? { ...m, ...updatedFields } : m));
-    Storage.saveTeam(updated);
-    return simulateNetwork(updated.find((m) => m.id === id));
-  },
-  deleteTeamMember: async (id) => {
-    const list = Storage.getTeam();
-    Storage.saveTeam(list.filter((m) => m.id !== id));
-    return simulateNetwork({ deletedId: id });
+  // ==========================================
+  // CLOUDINARY MEDIA UPLOAD
+  // ==========================================
+  async uploadMedia(file, folder = '') {
+    const formData = new FormData();
+    formData.append('file', file);
+    if (folder) formData.append('folder', folder);
+
+    const res = await apiRequest('/api/upload/media', {
+      method: 'POST',
+      body: formData,
+      isFormData: true,
+    });
+    return res.data;
   },
 
-  // Website Content & Settings
-  getCompanyInfo: async () => simulateNetwork(Storage.getCompany()),
-  updateCompanyInfo: async (info) => {
-    Storage.saveCompany(info);
-    return simulateNetwork(info);
+  // ==========================================
+  // 1. SERVICES CRUD
+  // ==========================================
+  async createService(serviceData) {
+    return apiRequest('/api/admin/services', { method: 'POST', body: serviceData });
   },
 
-  getBanners: async () => simulateNetwork(Storage.getBanners()),
-  updateBanners: async (banners) => {
-    Storage.saveBanners(banners);
-    return simulateNetwork(banners);
+  async updateService(id, serviceData) {
+    return apiRequest(`/api/admin/services/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: serviceData,
+    });
   },
 
-  getSocialLinks: async () => simulateNetwork(Storage.getSocialLinks()),
-  updateSocialLinks: async (links) => {
-    Storage.saveSocialLinks(links);
-    return simulateNetwork(links);
+  async deleteService(id) {
+    return apiRequest(`/api/admin/services/${encodeURIComponent(id)}`, { method: 'DELETE' });
   },
 
-  getSeo: async () => simulateNetwork(Storage.getSeo()),
-  updateSeo: async (seo) => {
-    Storage.saveSeo(seo);
-    return simulateNetwork(seo);
-  }
+  // ==========================================
+  // 1B. MASTER SERVICE CATEGORIES CRUD
+  // ==========================================
+  async createServiceCategory(data) {
+    return apiRequest('/api/admin/service-categories', { method: 'POST', body: data });
+  },
+
+  async updateServiceCategory(id, data) {
+    return apiRequest(`/api/admin/service-categories/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: data,
+    });
+  },
+
+  async deleteServiceCategory(id) {
+    return apiRequest(`/api/admin/service-categories/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+  },
+
+  // ==========================================
+  // 2. GALLERY CATEGORIES CRUD
+  // ==========================================
+  async createCategory(categoryData) {
+    return apiRequest('/api/admin/categories', { method: 'POST', body: categoryData });
+  },
+
+  async updateCategory(id, categoryData) {
+    return apiRequest(`/api/admin/categories/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: categoryData,
+    });
+  },
+
+  async deleteCategory(id) {
+    return apiRequest(`/api/admin/categories/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  },
+
+  // ==========================================
+  // 3. DESIGN GALLERY CRUD
+  // ==========================================
+  async createGalleryItem(itemData) {
+    return apiRequest('/api/admin/gallery', { method: 'POST', body: itemData });
+  },
+
+  async updateGalleryItem(id, itemData) {
+    return apiRequest(`/api/admin/gallery/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: itemData,
+    });
+  },
+
+  async deleteGalleryItem(id) {
+    return apiRequest(`/api/admin/gallery/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  },
+
+  // ==========================================
+  // 4. PROJECTS CRUD
+  // ==========================================
+  async createProject(projectData) {
+    return apiRequest('/api/admin/projects', { method: 'POST', body: projectData });
+  },
+
+  async updateProject(id, projectData) {
+    return apiRequest(`/api/admin/projects/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: projectData,
+    });
+  },
+
+  async deleteProject(id) {
+    return apiRequest(`/api/admin/projects/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  },
+
+  // ==========================================
+  // 5. CUSTOMER ENQUIRIES
+  // ==========================================
+  async updateEnquiryStatus(id, status) {
+    return apiRequest(`/api/admin/enquiries/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: { status },
+    });
+  },
+
+  async deleteEnquiry(id) {
+    return apiRequest(`/api/admin/enquiries/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  },
+
+  // ==========================================
+  // 6. REVIEWS CRUD
+  // ==========================================
+  async createReview(reviewData) {
+    return apiRequest('/api/admin/reviews', { method: 'POST', body: reviewData });
+  },
+
+  async updateReview(id, reviewData) {
+    return apiRequest(`/api/admin/reviews/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: reviewData,
+    });
+  },
+
+  async deleteReview(id) {
+    return apiRequest(`/api/admin/reviews/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  },
+
+  // ==========================================
+  // 7. TEAM CRUD
+  // ==========================================
+  async createTeamMember(teamData) {
+    return apiRequest('/api/admin/team', { method: 'POST', body: teamData });
+  },
+
+  async updateTeamMember(id, teamData) {
+    return apiRequest(`/api/admin/team/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: teamData,
+    });
+  },
+
+  async deleteTeamMember(id) {
+    return apiRequest(`/api/admin/team/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  },
+
+  // ==========================================
+  // 8. HOMEPAGE BANNERS CRUD
+  // ==========================================
+  async createBanner(bannerData) {
+    return apiRequest('/api/admin/banners', { method: 'POST', body: bannerData });
+  },
+
+  async updateBanner(id, bannerData) {
+    return apiRequest(`/api/admin/banners/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: bannerData,
+    });
+  },
+
+  async deleteBanner(id) {
+    return apiRequest(`/api/admin/banners/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  },
+
+  // ==========================================
+  // 9. COMPANY INFO, SOCIAL LINKS & SEO
+  // ==========================================
+  async updateCompany(companyData) {
+    return apiRequest('/api/admin/company', { method: 'PUT', body: companyData });
+  },
+
+  async updateSocialLinks(linksData) {
+    return apiRequest('/api/admin/social-links', { method: 'PUT', body: linksData });
+  },
+
+  async updateSeo(seoData) {
+    return apiRequest('/api/admin/seo', { method: 'PUT', body: seoData });
+  },
 };

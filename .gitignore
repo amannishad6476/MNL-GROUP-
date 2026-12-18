@@ -11,6 +11,7 @@ lerna-debug.log*
 node_modules/
 customer-website/node_modules/
 admin-dashboard/node_modules/
+backend/node_modules/
 
 # Production builds
 dist/
@@ -26,6 +27,7 @@ admin-dashboard/dist/
 .env.local
 *.env
 *.local
+!**/.env.example
 *.pem
 *.key
 *.cert

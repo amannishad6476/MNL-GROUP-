@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { useAdminData } from '../context/AdminDataContext';
-import { Storage } from '../data/storage';
+import { ApiService } from '../data/apiService';
 import ImageUploadField from '../components/ImageUploadField';
 import ConfirmDialog from '../components/ConfirmDialog';
 import { Image as ImageIcon, Plus, Edit2, Trash2, CheckCircle2, Eye } from 'lucide-react';
 
 export default function HomepageBanners() {
-  const { banners } = useAdminData();
+  const { banners, refresh } = useAdminData();
   const [editingBanner, setEditingBanner] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [deleteId, setDeleteId] = useState(null);
@@ -19,7 +19,7 @@ export default function HomepageBanners() {
 
   const handleOpenAdd = () => {
     setEditingBanner({
-      id: `banner-${Date.now()}`,
+      isNew: true,
       title: '',
       subtitle: '',
       badge: 'MNL GROUP EXCLUSIVE',
@@ -34,36 +34,43 @@ export default function HomepageBanners() {
   };
 
   const handleOpenEdit = (banner) => {
-    setEditingBanner({ ...banner });
+    setEditingBanner({ ...banner, isNew: false });
     setIsModalOpen(true);
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
-    const existingIndex = banners.findIndex((b) => b.id === editingBanner.id);
-    let updated;
-    if (existingIndex >= 0) {
-      updated = banners.map((b) => (b.id === editingBanner.id ? editingBanner : b));
+    const { isNew, id, ...payload } = editingBanner;
+    if (!isNew && id) {
+      await ApiService.updateBanner(id, {
+        ...payload,
+        imageUrl: payload.image || payload.imageUrl || '',
+      });
     } else {
-      updated = [...banners, editingBanner];
+      await ApiService.createBanner({
+        ...payload,
+        imageUrl: payload.image || payload.imageUrl || '',
+      });
     }
-    Storage.saveBanners(updated);
+    await refresh();
     setIsModalOpen(false);
     setEditingBanner(null);
     showNotification('Banner saved successfully!');
   };
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     if (!deleteId) return;
-    const updated = banners.filter((b) => b.id !== deleteId);
-    Storage.saveBanners(updated);
+    await ApiService.deleteBanner(deleteId);
+    await refresh();
     setDeleteId(null);
     showNotification('Banner deleted successfully!');
   };
 
-  const handleToggleActive = (id) => {
-    const updated = banners.map((b) => (b.id === id ? { ...b, active: !b.active } : b));
-    Storage.saveBanners(updated);
+  const handleToggleActive = async (id) => {
+    const target = banners.find((b) => b.id === id);
+    if (!target) return;
+    await ApiService.updateBanner(id, { active: !target.active });
+    await refresh();
     showNotification('Banner status updated!');
   };
 

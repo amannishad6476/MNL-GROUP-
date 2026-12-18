@@ -2,12 +2,14 @@
   "name": "mnl-group-workspace",
   "private": true,
   "version": "1.0.0",
-  "description": "MNL GROUP - Monorepo housing Customer Website and Admin Dashboard",
+  "description": "MNL GROUP - Monorepo housing Customer Website, Admin Dashboard, and Express Backend",
   "scripts": {
+    "dev:backend": "npm run dev --prefix backend",
     "dev:customer": "npm run dev --prefix customer-website",
     "dev:admin": "npm run dev --prefix admin-dashboard",
+    "build:backend": "npm run build --prefix backend",
     "build:customer": "npm run build --prefix customer-website",
     "build:admin": "npm run build --prefix admin-dashboard",
-    "build": "npm run build:customer && npm run build:admin"
+    "build": "npm run build:backend && npm run build:customer && npm run build:admin"
   }
 }

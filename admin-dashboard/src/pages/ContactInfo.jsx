@@ -1,16 +1,24 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdminData } from '../context/AdminDataContext';
-import { Storage } from '../data/storage';
+import { ApiService } from '../data/apiService';
 import { Phone, Mail, MapPin, Clock, Save, CheckCircle2 } from 'lucide-react';
 
 export default function ContactInfo() {
-  const { company } = useAdminData();
+  const { company, refresh } = useAdminData();
   const [formData, setFormData] = useState({ ...company });
   const [saved, setSaved] = useState(false);
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    setFormData({ ...company });
+  }, [company]);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    Storage.saveCompany(formData);
+    await ApiService.updateCompany({
+      ...formData,
+      altPhone: formData.phoneAlt || formData.altPhone || '',
+    });
+    await refresh();
     setSaved(true);
     setTimeout(() => setSaved(false), 3000);
   };
