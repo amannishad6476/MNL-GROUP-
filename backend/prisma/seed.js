@@ -39,7 +39,7 @@ async function seedAdminUser() {
 
   await prisma.adminUser.upsert({
     where: { email: adminEmail },
-    update: { name: adminName },
+    update: { name: adminName, passwordHash },
     create: {
       name: adminName,
       email: adminEmail,

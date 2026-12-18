@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { ApiService } from '../data/apiService';
+import ImageUploadField from '../components/ImageUploadField';
 import { KeyRound, LogOut, CheckCircle2, Server, AlertCircle, User, Save } from 'lucide-react';
 
 export default function AdminProfile() {
@@ -10,6 +11,7 @@ export default function AdminProfile() {
 
   const [name, setName] = useState(adminUser?.name || '');
   const [email, setEmail] = useState(adminUser?.email || '');
+  const [avatar, setAvatar] = useState(adminUser?.avatar || '');
   const [profileStatus, setProfileStatus] = useState({ type: '', message: '' });
   const [savingProfile, setSavingProfile] = useState(false);
 
@@ -22,6 +24,7 @@ export default function AdminProfile() {
   useEffect(() => {
     setName(adminUser?.name || '');
     setEmail(adminUser?.email || '');
+    setAvatar(adminUser?.avatar || '');
   }, [adminUser]);
 
   useEffect(() => {
@@ -38,8 +41,12 @@ export default function AdminProfile() {
     setProfileStatus({ type: '', message: '' });
     setSavingProfile(true);
     try {
-      await updateProfile({ name: name.trim(), email: email.trim() });
-      setProfileStatus({ type: 'success', message: 'Administrator profile updated in database.' });
+      await updateProfile({
+        name: name.trim(),
+        email: email.trim(),
+        avatar: avatar.trim(),
+      });
+      setProfileStatus({ type: 'success', message: 'Administrator profile & photo updated in database.' });
     } catch (err) {
       setProfileStatus({ type: 'error', message: err.message || 'Failed to update profile.' });
     } finally {
@@ -87,9 +94,17 @@ export default function AdminProfile() {
       <div className="bg-[#121316] border border-[#23262d] rounded-2xl p-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#23262d] pb-6">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#c5a059] to-[#d4af37] flex items-center justify-center text-black font-bold text-2xl shadow-lg shadow-[#c5a059]/20 font-serif">
-              {adminUser?.name ? adminUser.name.charAt(0).toUpperCase() : 'A'}
-            </div>
+            {adminUser?.avatar ? (
+              <img
+                src={adminUser.avatar}
+                alt={adminUser?.name || 'Administrator'}
+                className="w-16 h-16 rounded-2xl object-cover border border-[#c5a059]/40 shadow-lg shadow-[#c5a059]/15"
+              />
+            ) : (
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#c5a059] to-[#d4af37] flex items-center justify-center text-black font-bold text-2xl shadow-lg shadow-[#c5a059]/20 font-serif">
+                {adminUser?.name ? adminUser.name.charAt(0).toUpperCase() : 'A'}
+              </div>
+            )}
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-xl font-serif font-semibold text-white">
@@ -166,6 +181,15 @@ export default function AdminProfile() {
             />
           </div>
         </div>
+
+        <ImageUploadField
+          label="Profile Photo"
+          value={avatar}
+          onChange={setAvatar}
+          folder="mnl-group/admin"
+          accept="image/*"
+          helpText="Upload a profile photo (JPEG, PNG, WEBP) via Cloudinary or paste an image URL."
+        />
 
         <button
           type="submit"

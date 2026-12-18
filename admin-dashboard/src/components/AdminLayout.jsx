@@ -167,8 +167,14 @@ export default function AdminLayout() {
         {/* User profile footer */}
         <div className="p-4 border-t border-charcoal-800">
           <div className="flex items-center gap-3 px-2 py-1">
-            <div className="w-9 h-9 rounded-full overflow-hidden border border-gold-500/40 shrink-0">
-              <img src={adminUser.avatar} alt={adminUser.name} className="w-full h-full object-cover" />
+            <div className="w-9 h-9 rounded-full overflow-hidden border border-gold-500/40 shrink-0 bg-charcoal-800 flex items-center justify-center">
+              {adminUser?.avatar ? (
+                <img src={adminUser.avatar} alt={adminUser.name} className="w-full h-full object-cover" />
+              ) : (
+                <span className="text-xs font-serif font-bold text-gold-400">
+                  {adminUser?.name ? adminUser.name.charAt(0).toUpperCase() : 'A'}
+                </span>
+              )}
             </div>
             <div className="truncate">
               <p className="text-xs font-bold text-warm-100 truncate">{adminUser.name}</p>
@@ -204,8 +210,14 @@ export default function AdminLayout() {
               to="/profile"
               className="flex items-center gap-2.5 pl-2 border-l border-charcoal-800 hover:opacity-80 transition"
             >
-              <div className="w-8 h-8 rounded-full overflow-hidden border border-gold-500/40">
-                <img src={adminUser.avatar} alt={adminUser.name} className="w-full h-full object-cover" />
+              <div className="w-8 h-8 rounded-full overflow-hidden border border-gold-500/40 bg-charcoal-800 flex items-center justify-center">
+                {adminUser?.avatar ? (
+                  <img src={adminUser.avatar} alt={adminUser.name} className="w-full h-full object-cover" />
+                ) : (
+                  <span className="text-xs font-serif font-bold text-gold-400">
+                    {adminUser?.name ? adminUser.name.charAt(0).toUpperCase() : 'A'}
+                  </span>
+                )}
               </div>
               <span className="text-xs font-semibold text-warm-100">{adminUser.name}</span>
             </Link>
